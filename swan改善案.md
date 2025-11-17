@@ -42,6 +42,10 @@ Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間�
 1. QKV Attention機構のmatmul計算部分
 2. SwiGLUの前段のmatmul計算部分
 
+### 2.1 ハードウェアファンクションの複製 
+FPGAに実装されているmatmulファンクションを３つに増やします。  
+Vitisのswan_system_hw_linkタブを開き、kernel_matmulのCompute Unitsの数を3にします。  
+![画像](https://github.com/user-attachments/assets/c7b7b4a6-ca1a-4178-9b8f-cb9dfc33e465)
 
 ## 3. 効率化
 
