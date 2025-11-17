@@ -45,7 +45,28 @@ Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間�
 ### 2.1 ハードウェアファンクションの複製 
 FPGAに実装されているmatmulファンクションを３つに増やします。  
 Vitisのswan_system_hw_linkタブを開き、kernel_matmulのCompute Unitsの数を3にします。  
-![画像](https://github.com/user-attachments/assets/c7b7b4a6-ca1a-4178-9b8f-cb9dfc33e465)
+![画像](https://github.com/user-attachments/assets/c7b7b4a6-ca1a-4178-9b8f-cb9dfc33e465)  
+
+また、PS DDR4メモリのアクセスを分散させるために、`connectivity.cfg`ファイルをコンパイルオプションに追加する必要があります。  
+`connectivity.cfg`というファイル名のファイルを新規作成し、内容は以下のようにしてください。  
+```bash
+[connectivity]
+sp=kernel_matmul_1.i_vec:HP0
+sp=kernel_matmul_1.i_mat:HP0
+sp=kernel_matmul_1.o_vec:HP0
+
+sp=kernel_matmul_2.i_vec:HP1
+sp=kernel_matmul_2.i_mat:HP1
+sp=kernel_matmul_2.o_vec:HP1
+
+sp=kernel_matmul_3.i_vec:HP2
+sp=kernel_matmul_3.i_mat:HP2
+sp=kernel_matmul_3.o_vec:HP2
+```
+
+`connectivity.cfg`ファイルを適当な場所に置き、`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で添付写真のようにオプションを追加します。  
+
+### 2.2 
 
 ## 3. 効率化
 
