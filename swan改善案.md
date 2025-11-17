@@ -36,6 +36,8 @@ Timeline Traceを確認しましょう。
 
 ## 2. 並列化
 Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間がかかっていることがわかります。  
+swanのブロック図を以下に示します。  
+![ブロック図](https://github.com/user-attachments/assets/96c51366-2590-458f-b011-4af7dd41edec)  
 
 
 
