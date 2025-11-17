@@ -13,7 +13,11 @@ opencl_trace=true
 stall_trace=all
 ```
 
-swanを実行すると、`xrt.run_summary`と`summary.csv`というファイルがMKUBOSのswanの実行場所にできます。これを自PCに移動させます。  
+swanを実行すると、Profile機能をONにしてswanが実行されます。  
+Profile機能がONになっていると、実行時間が長くなる傾向があります。  
+`xrt.run_summary`と`summary.csv`というファイルがMKUBOSのswanの実行場所にできます。  
+
+できた２つのファイルを自PCのに移動させます。  
 ```bash
 scp petalinux@192.168.1.100:~/xrt.run_summar .
 scp petalinux@192.168.1.100:~/summary.csv .
@@ -24,7 +28,15 @@ scp petalinux@192.168.1.100:~/summary.csv .
 vitis_analyzer xrt.run_summary &
 ```
 
+Summaryを確認しましょう。  
+画像
+
+Timeline Traceを確認しましょう。
+画像
+
 ## 2. 並列化
+Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間がかかっていることがわかります。  
+
 
 
 ## 3. 効率化
