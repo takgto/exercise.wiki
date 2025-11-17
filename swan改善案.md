@@ -36,9 +36,11 @@ Timeline Traceを確認しましょう。
 
 ## 2. 並列化
 Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間がかかっていることがわかります。  
-swanのブロック図を以下に示します。  
+[言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)にあるswanのブロック図を以下に示します。  
 ![ブロック図](https://github.com/user-attachments/assets/96c51366-2590-458f-b011-4af7dd41edec)  
-
+これを見ると、以下の２か所が並列化できそうです。  
+1. QKV Attention機構のmatmul計算部分
+2. SwiGLUの前段のmatmul計算部分
 
 
 ## 3. 効率化
