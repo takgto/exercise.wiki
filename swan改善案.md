@@ -66,7 +66,46 @@ sp=kernel_matmul_3.o_vec:HP2
 
 `connectivity.cfg`ファイルを適当な場所に置き、`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で添付写真のようにオプションを追加します。  
 
-### 2.2 
+### 2.2 ホストコード変更
+ホストコードでは、Kernelを並列実行するために、QueueおよびBufferを複数用意します。  
+①`decode.cpp`
+引数を修正します。  
+`cl::CommandQueue q,`に追加して、３つのQueueを追加します。  
+```bash
+cl::CommandQueue q1, cl::CommandQueue q2, cl::CommandQueue q3, 
+```
+`cl::Kernel kernel_matmul,`は元の`kernel_matmul`は削除して、３つに増やします。  
+```bash
+cl::Kernel kernel_matmul_1, cl::Kernel kernel_matmul_2, cl::Kernel kernel_matmul_3,
+```
+`matmul`用のバッファとその結果用のバッファを用意します。  
+
+```bash
+float* ptr_a_1, float* ptr_b_1, float* ptr_result_1,
+float* ptr_a_2, float* ptr_b_2, float* ptr_result_2,
+float* ptr_a_3, float* ptr_b_3, float* ptr_result_3,
+```
+```bash
+cl::Buffer buffer_a_1, cl::Buffer buffer_b_1,
+cl::Buffer buffer_a_2, cl::Buffer buffer_b_2,
+cl::Buffer buffer_a_3, cl::Buffer buffer_b_3,
+```
+```bash
+cl::Buffer buffer_result_1, cl::Buffer buffer_result_2, cl::Buffer buffer_result_3,
+```
+以上で引数の修正が完了しました。  
+
+`matmul`の関数呼び出しを変更します。58行目付近の`MatmulFPGA`を３回呼び出しているところを削除（コメントアウト）して、`MatmulParaFPGA`を追加します。  
+```bash
+	MatmulParaFPGA(ctx.attn_wqx[i_layer], ctx.attn_norm[i_layer], w.attn_wq[i_layer],
+					ctx.attn_wkx[i_layer], /*ctx.attn_norm[i_layer],*/ w.attn_wk[i_layer],
+					ctx.attn_wvx[i_layer], /*ctx.attn_norm[i_layer],*/ w.attn_wv[i_layer],
+					q1, kernel_matmul_1, ptr_a_1, ptr_b_1, ptr_result_1,buffer_a_1, buffer_b_1, buffer_result_1,
+					q2, kernel_matmul_2, ptr_a_2, ptr_b_2, ptr_result_2,buffer_a_2, buffer_b_2, buffer_result_2,
+					q3, kernel_matmul_3, ptr_a_3, ptr_b_3, ptr_result_3,buffer_a_3, buffer_b_3, buffer_result_3);
+```
+
+
 
 ## 3. 効率化
 
