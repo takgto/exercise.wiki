@@ -68,7 +68,80 @@ sp=kernel_matmul_3.o_vec:HP2
 
 ### 2.2 ホストコード変更
 ホストコードでは、Kernelを並列実行するために、QueueおよびBufferを複数用意します。  
-①`decode.cpp`
+①`tensor_fpga`
+ホストコードの`tensor_fpga.cpp`を開きます。ファイルを直接開いてVSCode等で編集しても、Vitisで開いて修正してもいいです。個人的にはVSCodeの方が文字の色が変わって見やすかったり、コピーアンドペーストがやりやすかったりしますが、Vitisのエディタを使うとそこだけで完結できるので好みで使ってください。  
+matmulを並列で３つ動作させる関数を追加します。MatmulFPGAは並列化しない箇所で使うのでコメントアウトしないでください。  
+以下の関数を`tensor_fpga.cpp`に追加します。MatmulFPGAの直後がいいかと思います。  
+```bash
+// Matmul parallel 3
+// Compute the matrix multiplication of two input tensors.
+// Tensor1d [dim] . Tensor2dFFNB [dim, ffn_dim] = Tensor1dFFNB [ffn_dim]
+// out[i] = w[i,j] . in[j]
+// Compute the matrix multiplication of two input tensors.
+// Tensor1d [dim] . Tensor2dAttn [dim, dim] = Tensor1d [dim]
+// out[i] = w[i,j] . in[j]
+void MatmulParaFPGA(Tensor1d& out1, const Tensor1d& in1, const Tensor2dAttn& w1,
+				Tensor1d& out2, /*const Tensor1d& in2,*/ const Tensor2dAttn& w2,
+				Tensor1d& out3, /*const Tensor1d& in3,*/ const Tensor2dAttn& w3,
+                cl::CommandQueue& q1, cl::Kernel kernel_matmul_1, float* ptr_a1, float* ptr_b1, float* ptr_result1, cl::Buffer buffer_a1, cl::Buffer buffer_b1, cl::Buffer buffer_result1,
+                cl::CommandQueue& q2, cl::Kernel kernel_matmul_2, float* ptr_a2, float* ptr_b2, float* ptr_result2, cl::Buffer buffer_a2, cl::Buffer buffer_b2, cl::Buffer buffer_result2,
+                cl::CommandQueue& q3, cl::Kernel kernel_matmul_3, float* ptr_a3, float* ptr_b3, float* ptr_result3, cl::Buffer buffer_a3, cl::Buffer buffer_b3, cl::Buffer buffer_result3
+                ) {
+  for (int i = 0; i < kDim; i++) {
+    ptr_a1[i] = in1[i];
+    ptr_a2[i] = in1[i];
+    ptr_a3[i] = in1[i];
+  }
+  for (int i = 0; i < kDim; i++) {
+    for (int j = 0; j < kDim; j++) {
+      ptr_b1[i * kDim + j] = w1[i][j];
+      ptr_b2[i * kDim + j] = w2[i][j];
+      ptr_b3[i * kDim + j] = w3[i][j];
+    }
+  }
+  q1.enqueueMigrateMemObjects({buffer_a1, buffer_b1}, 0);
+  q2.enqueueMigrateMemObjects({buffer_a2, buffer_b2}, 0);
+  q3.enqueueMigrateMemObjects({buffer_a3, buffer_b3}, 0);
+  kernel_matmul_1.setArg(3, kDim);
+  kernel_matmul_1.setArg(4, kDim);
+  kernel_matmul_2.setArg(3, kDim);
+  kernel_matmul_2.setArg(4, kDim);
+  kernel_matmul_3.setArg(3, kDim);
+  kernel_matmul_3.setArg(4, kDim);
+
+  cl::Event event1, event2, event3;
+  q1.enqueueTask(kernel_matmul_1, nullptr, &event1);
+  q2.enqueueTask(kernel_matmul_2, nullptr, &event2);
+  q3.enqueueTask(kernel_matmul_3, nullptr, &event3);
+  q1.enqueueMigrateMemObjects({buffer_result1}, CL_MIGRATE_MEM_OBJECT_HOST);
+  q2.enqueueMigrateMemObjects({buffer_result2}, CL_MIGRATE_MEM_OBJECT_HOST);
+  q3.enqueueMigrateMemObjects({buffer_result3}, CL_MIGRATE_MEM_OBJECT_HOST);
+  event1.wait();
+  event2.wait();
+  event3.wait();
+  for (int i = 0; i < kDim; i++) {
+    out1[i] = ptr_result1[i];
+    out2[i] = ptr_result2[i];
+    out3[i] = ptr_result3[i];
+  }
+}
+```
+
+`tensor_fpga.cpp`を保存して閉じたら、`tensor_fpga.hpp`を開きます。  
+ヘッダファイル`tensor_fpga.hpp`には`tensor_fpga.cpp`にある関数の宣言が書いてあります。MatmulParaFPGAの関数の宣言も`tensor_fpga.hpp`に追加します。  
+以下の宣言を追加してください。これも元の関数と同じ場所がいいので、MatmulFPGAの直後に追加するのがいいと思います。  
+```bash
+void MatmulParaFPGA(Tensor1d& out1, const Tensor1d& in1, const Tensor2dAttn& w1,
+				Tensor1d& out2, /*const Tensor1d& in2,*/ const Tensor2dAttn& w2,
+				Tensor1d& out3, /*const Tensor1d& in3,*/ const Tensor2dAttn& w3,
+                cl::CommandQueue& q1, cl::Kernel kernel_matmul_1, float* ptr_a1, float* ptr_b1, float* ptr_result1, cl::Buffer buffer_a1, cl::Buffer buffer_b1, cl::Buffer buffer_result1,
+                cl::CommandQueue& q2, cl::Kernel kernel_matmul_2, float* ptr_a2, float* ptr_b2, float* ptr_result2, cl::Buffer buffer_a2, cl::Buffer buffer_b2, cl::Buffer buffer_result2,
+                cl::CommandQueue& q3, cl::Kernel kernel_matmul_3, float* ptr_a3, float* ptr_b3, float* ptr_result3, cl::Buffer buffer_a3, cl::Buffer buffer_b3, cl::Buffer buffer_result3);
+```
+`tensor_fpga.hpp`を保存して閉じます。  
+
+②`decode`
+`decode.cpp`を開きます。  
 引数を修正します。  
 `cl::CommandQueue q,`に追加して、３つのQueueを追加します。  
 ```bash
@@ -95,7 +168,7 @@ cl::Buffer buffer_result_1, cl::Buffer buffer_result_2, cl::Buffer buffer_result
 ```
 以上で引数の修正が完了しました。  
 
-`matmul`の関数呼び出しを変更します。58行目付近の`MatmulFPGA`を３回呼び出しているところを削除（コメントアウト）して、`MatmulParaFPGA`を追加します。  
+`matmul`の関数呼び出しを変更します。58行目付近の`MatmulFPGA`を３回呼び出しているところを削除（コメントアウト）して、matmulを並列で行う関数`MatmulParaFPGA`を追加します。  
 ```bash
 	MatmulParaFPGA(ctx.attn_wqx[i_layer], ctx.attn_norm[i_layer], w.attn_wq[i_layer],
 					ctx.attn_wkx[i_layer], /*ctx.attn_norm[i_layer],*/ w.attn_wk[i_layer],
@@ -105,7 +178,44 @@ cl::Buffer buffer_result_1, cl::Buffer buffer_result_2, cl::Buffer buffer_result
 					q3, kernel_matmul_3, ptr_a_3, ptr_b_3, ptr_result_3,buffer_a_3, buffer_b_3, buffer_result_3);
 ```
 
+上記の並列化したい箇所以外のmatmulFPGAを呼び出しているところで、kernel_matmulではなくkernel_matmul_1を使うように変更します。  
+４か所あります。以下のように引数を変更してください。  
+```bash
+    MatmulFPGA(ctx.attn_out[i_layer], ctx.attn_val[i_layer], w.attn_wo[i_layer],
+               q1, kernel_matmul_1, ptr_a_1, ptr_b_1, ptr_result_1, buffer_a_1, buffer_b_1,
+               buffer_result_1);
+```
+`decode.cpp`を保存して閉じます。  
 
+`decode.hpp`を開きます。ここに関数`Decode`の宣言があるので、`decode.cpp`と合わせます。  
+```bash
+void Decode(int tok, int pos, const Tensor1d& ctx_input,
+            Tensor3dCache& ctx_k_cache, Tensor3dCache& ctx_v_cache,
+            Tensor1d& ctx_final_norm, const Weights& w
+#ifndef USE_CPU_ONLY
+            ,
+			cl::CommandQueue q,
+			cl::CommandQueue q1, cl::CommandQueue q2, cl::CommandQueue q3,
+			cl::Kernel kernel_matmul_1, cl::Kernel kernel_matmul_2, cl::Kernel kernel_matmul_3,
+			cl::Kernel kernel_mul,
+			cl::Kernel kernel_rmsnorm, cl::Kernel kernel_softmax,
+			cl::Kernel kernel_add, cl::Kernel kernel_rope,
+			float* ptr_a, float* ptr_b, float* ptr_c, float* ptr_d, float* ptr_result,
+			float* ptr_a_1, float* ptr_b_1, float* ptr_result_1,
+			float* ptr_a_2, float* ptr_b_2, float* ptr_result_2,
+			float* ptr_a_3, float* ptr_b_3, float* ptr_result_3,
+			float* ptr_result2,
+			cl::Buffer buffer_a, cl::Buffer buffer_b,
+			cl::Buffer buffer_a_1, cl::Buffer buffer_b_1,
+			cl::Buffer buffer_a_2, cl::Buffer buffer_b_2,
+			cl::Buffer buffer_a_3, cl::Buffer buffer_b_3,
+			cl::Buffer buffer_c, cl::Buffer buffer_d, cl::Buffer buffer_result,
+			cl::Buffer buffer_result_1, cl::Buffer buffer_result_2, cl::Buffer buffer_result_3,
+			cl::Buffer buffer_result2
+#endif // USE_CPU_ONLY
+);
+```
+`decode.hpp`を保存して閉じます。  
 
 ## 3. 効率化
 
