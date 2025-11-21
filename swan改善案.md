@@ -42,6 +42,8 @@ Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間�
 1. QKV Attention機構のmatmul計算部分
 2. SwiGLUの前段のmatmul計算部分
 
+1の計算部分を並列化するやり方を以下に示します。  
+
 ### 2.1 ハードウェアファンクションの複製 
 FPGAに実装されているmatmulファンクションを３つに増やします。  
 Vitisのswan_system_hw_linkタブを開き、kernel_matmulのCompute Unitsの数を3にします。  
@@ -64,7 +66,8 @@ sp=kernel_matmul_3.i_mat:HP2
 sp=kernel_matmul_3.o_vec:HP2
 ```
 
-`connectivity.cfg`ファイルを適当な場所に置き、`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で添付写真のようにオプションを追加します。  
+`connectivity.cfg`ファイルを適当な場所に置き、`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で以下の画面のようにオプションを追加します。  
+[MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「6.ビットストリームをビルドする」でやったように、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをクリックしてから金槌のアイコンをクリックしてビットストリームのビルドを行ってください。  
 
 ### 2.2 ホストコード変更
 ホストコードでは、Kernelを並列実行するために、QueueおよびBufferを複数用意します。  
@@ -262,8 +265,61 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 	OCL_CHECK(err, err = kernel_matmul_1.setArg(3, swan::kDim));
 	OCL_CHECK(err, err = kernel_matmul_1.setArg(4, swan::kDim));
 ```
-296行目付近で、バッファのポインタを宣言しています。
+296行目付近で、バッファのポインタを宣言しています。追加したバッファのポインタの宣言を追加します。  
+以下の記述を追加してください。
+```bash
+  float* ptr_a_1;
+  float* ptr_b_1;
+  float* ptr_result_1;
+  float* ptr_a_2;
+  float* ptr_b_2;
+  float* ptr_result_2;
+  float* ptr_a_3;
+  float* ptr_b_3;
+  float* ptr_result_3;
+```
+バッファをマップしてポインタを格納します。CPUがFPGAのメモリを読み書きできるようになります。  
+既に記述されている他のバッファを参考に、`q1`、`q2`、`q3`についてマップします。  
+例えば、`q1`については`ptr_a_1`、`ptr_b_1`、`ptr_result_1`を設定します。  
+`ptr_a_1`について、例を示します。  
+```bash
+  OCL_CHECK(err, ptr_a_1 = (float*)q1.enqueueMapBuffer(
+                       buffer_a_1, CL_TRUE, CL_MAP_WRITE, 0, size_in_bytes, NULL,
+                       NULL, &err));
+```
+339行目付近に`Decode`関数があるので、引数を書き換えます。  
+```bash
+    swan::Decode(token, pos, ctx_input, ctx_k_cache, ctx_v_cache,
+                 ctx_final_norm, weights
+#ifndef USE_CPU_ONLY
+                 ,
+                 q,
+				 q1, q2, q3,
+				 kernel_matmul_1, kernel_matmul_2, kernel_matmul_3,
+				 kernel_mul,
+				 kernel_rmsnorm, kernel_softmax,
+                 kernel_add, kernel_rope,
+				 ptr_a, ptr_b, ptr_c, ptr_d, ptr_result, 
+				 ptr_a_1, ptr_b_1, ptr_result_1,
+				 ptr_a_2, ptr_b_2, ptr_result_2,
+				 ptr_a_3, ptr_b_3, ptr_result_3,
+                 ptr_result2,
+				 buffer_a, buffer_b,
+				 buffer_a_1, buffer_b_1,
+				 buffer_a_2, buffer_b_2,
+				 buffer_a_3, buffer_b_3,
+                 buffer_c, buffer_d, buffer_result,
+				 buffer_result_1, buffer_result_2, buffer_result_3,
+				 buffer_result2
+#endif // USE_CPU_ONLY
+    );
+```
+`main.cpp`を保存すれば、ソースコードの変更は完了です。  
+[MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「7. ホストプログラムをビルドする」と同様に、左上のExplorerのswan/swan.prjをダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドしてください。  
 
+ビルドが完了したら、更新したビットストリームと実行ファイルをMKUBOSに送ります。  
+* mkubos_swan/swan/Hardware/swan
+* mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
 
 ## 3. 効率化
 
