@@ -217,5 +217,19 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 ```
 `decode.hpp`を保存して閉じます。  
 
+③`main`
+`main.cpp`を開きます。  
+161行目付近の`cl::Kernel kernel_matmul;`を削除（コメントアウト）して、代わりに３つに増やします。また、キューを追加します。  
+```bash
+  cl::CommandQueue q1;
+  cl::CommandQueue q2;
+  cl::CommandQueue q3;
+  cl::Kernel kernel_matmul_1;
+  cl::Kernel kernel_matmul_2;
+  cl::Kernel kernel_matmul_3;
+```
+216行目付近に
+
+
 ## 3. 効率化
 
