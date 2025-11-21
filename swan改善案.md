@@ -321,6 +321,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 ビルドが完了したら、更新したビットストリームと実行ファイルをMKUBOSに送ります。  
 * mkubos_swan/swan/Hardware/swan
 * mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
+
 ハードウェアを生成後、swan on FPGAを実行し、速度を比較してみてください。  
 
 ## 3. 効率化
