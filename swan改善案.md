@@ -17,7 +17,7 @@ swanを実行すると、Profile機能をONにしてswanが実行されます。
 Profile機能がONになっていると、実行時間が長くなる傾向があります。  
 `xrt.run_summary`と`summary.csv`というファイルがMKUBOSのswanの実行場所にできます。  
 
-できた２つのファイルを自PCのに移動させます。  
+できた２つのファイルを自PCに移動します。  
 ```bash
 scp petalinux@192.168.1.100:~/xrt.run_summar .
 scp petalinux@192.168.1.100:~/summary.csv .
@@ -228,7 +228,41 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
   cl::Kernel kernel_matmul_2;
   cl::Kernel kernel_matmul_3;
 ```
-216行目付近に
+216行目付近にOpenCLのコマンドキューを生成している記述があります。これを`q1`、`q2`、`q3`の分、追加します。  
+`q1`の例を示します。  
+```bash
+    OCL_CHECK(err, q1 = cl::CommandQueue(context, device,
+                                            CL_QUEUE_PROFILING_ENABLE, &err));
+```
+226行目付近に`kernel_matmul`を生成している記述があります。これを削除して、`kernel_matmul_1`、`kernel_matmul_2`、`kernel_matmul_3`を追加します。  
+`kernel_matmul_1`の例を示します。  
+```bash
+      OCL_CHECK(err,
+                kernel_matmul_1 = cl::Kernel(program, "kernel_matmul:{kernel_matmul_1}", &err));
+      std::cout << "load : kernel_matmul_1" << std::endl;
+```
+251行目付近にバッファを生成している記述があります。`Matmul`用のバッファを追加で生成します。  
+`kernel_matmul_1`用のバッファの記述例を示します。`kernel_matmul_2`、`kernel_matmul_3`用の記述も作って追加してください。  
+```bash
+  // Matmul Buffer 1
+  OCL_CHECK(err, cl::Buffer buffer_a_1(context, CL_MEM_READ_ONLY, size_in_bytes,
+                                       NULL, &err));
+  OCL_CHECK(err,
+              cl::Buffer buffer_b_1(context, CL_MEM_READ_ONLY,
+                                  size_in_bytes * size_in_bytes, NULL, &err));
+  OCL_CHECK(err, cl::Buffer buffer_result_1(context, CL_MEM_WRITE_ONLY,
+                                            size_in_bytes, NULL, &err));
+```
+270行目付近に`kernel_matmul`の引数を設定している記述があるので、これを削除して代わりに`kernel_matmul_1`、`kernel_matmul_2`、`kernel_matmul_3`の引数を割り当てます。  
+`kernel_matmul_1`の記述例を示します。`kernel_matmul_2`、`kernel_matmul_3`用の記述も作って追加してください。  
+```bash
+  OCL_CHECK(err, err = kernel_matmul_1.setArg(0, buffer_a_1));
+	OCL_CHECK(err, err = kernel_matmul_1.setArg(1, buffer_b_1));
+	OCL_CHECK(err, err = kernel_matmul_1.setArg(2, buffer_result_1));
+	OCL_CHECK(err, err = kernel_matmul_1.setArg(3, swan::kDim));
+	OCL_CHECK(err, err = kernel_matmul_1.setArg(4, swan::kDim));
+```
+296行目付近で、バッファのポインタを宣言しています。
 
 
 ## 3. 効率化
