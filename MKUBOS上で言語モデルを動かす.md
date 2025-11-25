@@ -16,6 +16,11 @@ MKUBOSの基板には、既にSDカードイメージが書き込まれている
 * カスタムプラットフォーム用パッケージ`mkubos-swan-pkg.tar.gz`
 * デバイスツリー`swan.dtbo`
 
+また、後で他の必要なファイルをダウンロードするのですが、もしダウンロードできなかった時のためのファイルも置いてあります。  
+* swan（LLM）`swan.zip`
+* swan用パラメータの入ったディレクトリ`model`
+
+
 作業はUbuntu(WSL2)で行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
@@ -58,6 +63,9 @@ cd ~/mkubos_swan
 git clone git@github.com:turingmotors/swan.git
 ```
 
+swanがクローンできなかった時は、以下のドライブに`swan.zip`があるのでダウンロードして使ってください。  
+[MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
+
 swanディレクトリに移動します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
@@ -72,6 +80,9 @@ mkdir model
 wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O model/stories15M.bin
 wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin
 ```
+
+modelディレクトリが作れなかった時は、以下のドライブに`swan.zip`があるのでダウンロードして使ってください。  
+[MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
 
 ## 2. swan（LLM）をPCで試す。
 まずは、自分のPC上でswanが動作するか確認します。  
