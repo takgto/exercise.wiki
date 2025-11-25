@@ -331,4 +331,10 @@ swan.dtboとmodelディレクトリは変更の必要はありません。
 https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/matmult/notebook/matmul_part2.ipynb  
 
 以下にPartitioningの簡単な概念図を示します。Matrixを分割し、ベクトルを複製することで、内部の累積加算動作の並列化を行います。  
-![image](https://github.com/user-attachments/assets/0649753a-73fc-4cb1-bd97-41da0d7c30d3)
+![image](https://github.com/user-attachments/assets/0649753a-73fc-4cb1-bd97-41da0d7c30d3)  
+  
+本件では、FPGA内部のリソースの限界から、以下の２つの行列ｘベクトル乗算のPartitioningを行いました。
+1. (288,288) matrix × (288,) vector  
+2. (768,288) matrix × (288,) vector  
+※Swan内部には、(288,768) matrix × (768,) vectorの乗算もありますが、FPGA内部リソースの限界のため、この演算はCPUに実行させます。  
+
