@@ -1,5 +1,38 @@
 swanを修正してみましょう。解析方法や改善方法の案を以下に示します。  
 
+## 0. 実行時間測定方法について
+公開されているSwanのホストコードでは、実行時間の計測にclock()関数を使用していますが、clock()関数の場合、Kenelが実行している時間を正しく計測できていないです。  
+そこで、実行時間測定の精度をあげるため、std::chrono::high_resolution_clock 関数を使用して実行時間を測定するよう変更してください。  
+
+`main.cpp`の330行目付近の以下の行を修正します。  
+```bash
+ clock_t start_clk = clock();
+```
+コメントアウトか削除して、以下の行を追加します。  
+```bash
+  auto start_time = std::chrono::high_resolution_clock::now();
+```
+
+387行目付近の以下の行を修正します。  
+```bash
+  // 7. Print the time and speed.
+  clock_t end_clk = clock();
+  double decode_time = (double)(end_clk - start_clk) / CLOCKS_PER_SEC;
+  std::cout << "Time : " << decode_time << "[s]" << std::endl
+            << "Speed: " << args.max_seq / decode_time << "[tok/s]"
+            << std::endl;
+```
+記述の場所も`// 8. Flush OpenCL Device Memory`の前に書かれているので、400行目より下、`#endif // USE_CPU_ONLY`の次の行以降、`return 0;`の前に以下の記述を追加します。  
+```bash
+  // 7. Print the time and speed.
+  auto end_time = std::chrono::high_resolution_clock::now();
+  double decode_time = std::chrono::duration<double, std::milli>(end_time - start_time).count();
+
+  std::cout << "Total : " << decode_time / 1000.0 << "[s]" << std::endl
+            << "Speed: " << args.max_seq / (decode_time/1000.0) << "[tok/s]"
+            << std::endl;
+```
+
 ## 1. Profiling
 まず、各マクロを実行する時にどのくらいの時間が掛かっているのかを調べてみましょう。  
 MKUBOSのswanを実行する場所に、`xrt.ini`というファイルを新規作成します。  
