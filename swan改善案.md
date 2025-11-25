@@ -43,6 +43,7 @@ Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間�
 2. SwiGLUの前段のmatmul計算部分
 
 1の計算部分を並列化するやり方を以下に示します。  
+2の方をやってみたい場合は、1の並列化を参考に考えてみてください。  
 
 ### 2.1 ハードウェアファンクションの複製 
 FPGAに実装されているmatmulファンクションを３つに増やします。  
@@ -326,4 +327,7 @@ swan.dtboとmodelディレクトリは変更の必要はありません。
 ハードウェアを生成後、swan on FPGAを実行し、速度を比較してみてください。  
 
 ## 3. 効率化
+さらなる効率化のために、以下のようなPartitioningという考え方を使って、行列ｘベクトル乗算内部の並列化を行い、高速化を目指します。  
+https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/matmult/notebook/matmul_part2.ipynb  
+
 
