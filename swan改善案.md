@@ -330,4 +330,5 @@ swan.dtboとmodelディレクトリは変更の必要はありません。
 さらなる効率化のために、以下のようなPartitioningという考え方を使って、行列ｘベクトル乗算内部の並列化を行い、高速化を目指します。  
 https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/matmult/notebook/matmul_part2.ipynb  
 
-
+以下にPartitioningの簡単な概念図を示します。Matrixを分割し、ベクトルを複製することで、内部の累積加算動作の並列化を行います。  
+![image](https://github.com/user-attachments/assets/0649753a-73fc-4cb1-bd97-41da0d7c30d3)
