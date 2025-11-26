@@ -72,8 +72,8 @@ Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間�
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)にあるswanのブロック図を以下に示します。  
 ![ブロック図](https://github.com/user-attachments/assets/96c51366-2590-458f-b011-4af7dd41edec)  
 これを見ると、以下の２か所が並列化できそうです。  
-1. QKV Attention機構のmatmul計算部分
-2. SwiGLUの前段のmatmul計算部分
+1. QKV Attention機構のmatmul計算部分  
+2. SwiGLUの前段のmatmul計算部分  
 
 1の計算部分を並列化するやり方を以下に示します。  
 2の方をやってみたい場合は、1の並列化を参考に考えてみてください。  
@@ -108,7 +108,8 @@ sp=kernel_matmul_3.o_vec:HP2
 
 ### 2.2 ホストコード変更
 ホストコードでは、Kernelを並列実行するために、QueueおよびBufferを複数用意します。  
-①`tensor_fpga`
+
+#### ①tensor_fpga
 ホストコードの`tensor_fpga.cpp`を開きます。ファイルを直接開いてVSCode等で編集しても、Vitisで開いて修正してもいいです。個人的にはVSCodeの方が文字の色が変わって見やすかったり、コピーアンドペーストがやりやすかったりしますが、Vitisのエディタを使うとそこだけで完結できるので好みで使ってください。  
 matmulを並列で３つ動作させる関数を追加します。MatmulFPGAは並列化しない箇所で使うのでコメントアウトしないでください。  
 以下の関数を`tensor_fpga.cpp`に追加します。MatmulFPGAの直後がいいかと思います。  
