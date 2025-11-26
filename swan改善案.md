@@ -103,6 +103,9 @@ sp=kernel_matmul_3.o_vec:HP2
 `connectivity.cfg`ファイルを適当な場所に置き、`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で以下の画面のようにオプションを追加します。  
 [MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「6.ビットストリームをビルドする」でやったように、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをクリックしてから金槌のアイコンをクリックしてビットストリームのビルドを行ってください。  
 
+以降、ソースコードを変更します。変更前にソースコードをコピーしてファイル名を変更してVitisに登録せずよけておくと後々見比べたり別の変更ができるのでおすすめです。  
+3. 効率化 の際も最初のソースコードからの変更点を記載しています。  
+
 ### 2.2 ホストコード変更
 ホストコードでは、Kernelを並列実行するために、QueueおよびBufferを複数用意します。  
 ①`tensor_fpga`
@@ -371,3 +374,90 @@ https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/
 2. (768,288) matrix × (288,) vector  
 ※Swan内部には、(288,768) matrix × (768,) vectorの乗算もありますが、FPGA内部リソースの限界のため、この演算はCPUに実行させます。  
 
+### 3.1 kernel_matmul_pt_288x
+新しいmatmulのソースコードを作ります。  
+`kernel_matmul_pt_288x.cpp`というファイルを新規作成し、内容を以下のようにしてください。  
+```bash
+#ifndef USE_CPU_ONLY
+
+#include <hls_stream.h>
+#include <stdint.h>
+#include <hls_vector.h>
+
+#define BLK_ROW 96
+#define COLSIZE 288
+#define MAX_ROW_SIZE 768
+#define MAX_COL_SIZE 288
+#define MAX_BLK_NUM  MAX_ROW_SIZE/BLK_ROW	// 8
+#define MAX_BLK_NUM_HALF MAX_BLK_NUM/2	// 4
+#define MAX_BLK_NUM_URAM 1	// 1
+#define MAX_BLK_NUM_BRAM (MAX_BLK_NUM-MAX_BLK_NUM_URAM)	// 8-1=6
+
+extern "C" {
+void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
+#pragma HLS INTERFACE m_axi port = i_vec bundle = gmem0 // max_read_burst_length=256 max_write_burst_length=256 depth=1024
+#pragma HLS INTERFACE m_axi port = i_mat bundle = gmem1 // max_read_burst_length=256 max_write_burst_length=256 depth=1024*1024
+#pragma HLS INTERFACE m_axi port = o_vec bundle = gmem1 // max_read_burst_length=256 max_write_burst_length=256 depth=1024
+#pragma HLS INTERFACE s_axilite port=row  bundle=CTRL
+#pragma HLS INTERFACE s_axilite port=return bundle=CTRL
+
+	int blk_num = row / BLK_ROW;	// 3 or 8
+	// Buffers
+	float vec_buf[MAX_BLK_NUM][MAX_COL_SIZE];
+	float split_buf[MAX_BLK_NUM][BLK_ROW][MAX_COL_SIZE];
+	float out_buf[BLK_ROW][MAX_BLK_NUM];
+//
+#pragma HLS BIND_STORAGE variable=vec_buf type=RAM_T2P impl=uram
+#pragma HLS BIND_STORAGE variable=out_buf type=RAM_T2P impl=uram
+
+	SWEEP_VEC:
+	// Load Vector (replicate)
+	for (int i=0; i<blk_num; i++){
+//#pragma HLS DATAFLOW
+		// ------ Read Vector ------
+		LOAD_VEC:
+		//for (int v_i=0; v_i<col; v_i++){
+		for (int v_i=0; v_i<COLSIZE; v_i++){
+#pragma HLS PIPELINE
+			vec_buf[i][v_i] = i_vec[v_i];
+		}
+		// Load Matrix (Split)
+		// ------ Read Matrix ------
+		READ_MAT:
+		for (int mr_i=0; mr_i<BLK_ROW; mr_i++){
+			for (int m_i=0; m_i<COLSIZE; m_i++){
+#pragma HLS PIPELINE
+				split_buf[i][mr_i][m_i] = i_mat[(i*BLK_ROW + mr_i)*COLSIZE + m_i];
+			}
+		}
+		// Compute multiply
+		// ------ Compute ------
+		COMPUTE_MULT:
+		for (int c_i=0; c_i<BLK_ROW; c_i++){
+			float c_tmp = 0;
+#pragma HLS PIPELINE
+			COMPUTE_ELE:
+			for (int c_j=0; c_j<COLSIZE; c_j++){
+#pragma HLS UNROLL
+				c_tmp += split_buf[i][c_i][c_j] * vec_buf[i][c_j];
+			}
+			out_buf[c_i][i] = c_tmp;
+		}
+		// Output
+		// ------ Write result ------
+		WRITE_RESULT:
+		for (int w_i=0; w_i<BLK_ROW; w_i++){
+#pragma HLS PIPELINE
+			int new_col = i*BLK_ROW + w_i;
+			o_vec[new_col] = out_buf[w_i][i];
+		}
+	}
+}
+}
+
+#endif // USE_CPU_ONLY
+
+```
+
+### 3.2 ホストコード変更
+① 
