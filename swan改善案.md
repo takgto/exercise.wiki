@@ -13,6 +13,8 @@ swanを修正してみましょう。解析方法や改善方法の案を以下�
   auto start_time = std::chrono::high_resolution_clock::now();
 ```
 
+ちなみに、コメントアウトは、文頭に`//`をつけるか、`/*`と`*/`で文字を挟めばできます。  
+
 387行目付近の以下の行を修正します。  
 ```bash
   // 7. Print the time and speed.
@@ -103,9 +105,6 @@ sp=kernel_matmul_3.o_vec:HP2
 `connectivity.cfg`ファイルを適当な場所に置き、`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で以下の画面のようにオプションを追加します。  
 [MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「6.ビットストリームをビルドする」でやったように、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをクリックしてから金槌のアイコンをクリックしてビットストリームのビルドを行ってください。  
 
-以降、ソースコードを変更します。変更前にソースコードをコピーしてファイル名を変更してVitisに登録せずよけておくと後々見比べたり別の変更ができるのでおすすめです。  
-3. 効率化 の際も最初のソースコードからの変更点を記載しています。  
-
 ### 2.2 ホストコード変更
 ホストコードでは、Kernelを並列実行するために、QueueおよびBufferを複数用意します。  
 
@@ -181,7 +180,7 @@ void MatmulParaFPGA(Tensor1d& out1, const Tensor1d& in1, const Tensor2dAttn& w1,
 ```
 `tensor_fpga.hpp`を保存して閉じます。  
 
-②`decode`
+#### ② decode
 `decode.cpp`を開きます。  
 引数を修正します。  
 `cl::CommandQueue q,`に追加して、３つのQueueを追加します。  
@@ -258,7 +257,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 ```
 `decode.hpp`を保存して閉じます。  
 
-③`main`
+#### ③ main
 `main.cpp`を開きます。  
 161行目付近の`cl::Kernel kernel_matmul;`を削除（コメントアウト）して、代わりに３つに増やします。また、キューを追加します。  
 ```bash
@@ -463,5 +462,132 @@ void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
 `kernel_matmul_pt_288x.cpp`を`swan_system_hw_link.prj`をビルドしてください。  
 
 ### 3.2 ホストコード変更
-① tensor_fpga
+#### ① tensor_fpga
+`tensor_fpga.cpp`を開き、2. で追加した関数`MatmulParaFPGA`の次、232行目付近に、以下のような関数`MatmulPt288x288`と`MatmulPt288x768`を追加します。  
+```bash
+// Compute the matrix multiplication of two input tensors.
+// Tensor1d [dim] . Tensor2dAttn [dim, dim] = Tensor1d [dim]
+// out[i] = w[i,j] . in[j]
+void MatmulPt288x288(Tensor1d& out, const Tensor1d& in, const Tensor2dAttn& w,
+                cl::CommandQueue q, cl::Kernel kernel_matmul_pt_288x, float* ptr_a,
+                float* ptr_b, float* ptr_result, cl::Buffer buffer_a,
+                cl::Buffer buffer_b, cl::Buffer buffer_result) {
+  for (int i = 0; i < kDim; i++) {
+    ptr_a[i] = in[i];
+  }
+  for (int i = 0; i < kDim; i++) {
+    for (int j = 0; j < kDim; j++) {
+      ptr_b[i * kDim + j] = w[i][j];
+    }
+  }
+  q.enqueueMigrateMemObjects({buffer_a, buffer_b}, 0);
+  kernel_matmul_pt_288x.setArg(3, kDim);
+  // kernel_matmul.setArg(4, kDim);
+  q.enqueueTask(kernel_matmul_pt_288x);
+  q.enqueueMigrateMemObjects({buffer_result}, CL_MIGRATE_MEM_OBJECT_HOST);
+  q.finish();
+  for (int i = 0; i < kDim; i++) {
+    out[i] = ptr_result[i];
+  }
+}
+// Compute the matrix multiplication of two input tensors.
+// Tensor1dFFNB [ffn_dim] . Tensor2dFFNA [ffn_dim, dim] = Tensor1dFFNB [ffn_dim]
+// out[i] = w[i,j] . in[j]
+void MatmulPt288x768(Tensor1dFFNB& out, const Tensor1d& in, const Tensor2dFFNA& w,
+                cl::CommandQueue q, cl::Kernel kernel_matmul_pt_288x, float* ptr_a,
+                float* ptr_b, float* ptr_result, cl::Buffer buffer_a,
+                cl::Buffer buffer_b, cl::Buffer buffer_result) {
+  for (int i = 0; i < kDim; i++) {
+    ptr_a[i] = in[i];
+  }
+  for (int i = 0; i < kFFNDim; i++) {
+    for (int j = 0; j < kDim; j++) {
+      ptr_b[i * kDim + j] = w[i][j];
+    }
+  }
+  q.enqueueMigrateMemObjects({buffer_a, buffer_b}, 0);
+  kernel_matmul_pt_288x.setArg(3, kFFNDim);
+  // kernel_matmul.setArg(4, kFFNDim);
+  q.enqueueTask(kernel_matmul_pt_288x);
+  q.enqueueMigrateMemObjects({buffer_result}, CL_MIGRATE_MEM_OBJECT_HOST);
+  q.finish();
+  for (int i = 0; i < kFFNDim; i++) {
+    out[i] = ptr_result[i];
+  }
+}
+```
+
+`tensor_fpga.hpp`に`MatmulPt288x288`と`MatmulPt288x768`を追加します。  
+```bash
+// Added
+void MatmulPt288x288(Tensor1d& out, const Tensor1d& in, const Tensor2dAttn& w,
+                cl::CommandQueue q, cl::Kernel kernel_matmul_pt_288x, float* ptr_a,
+                float* ptr_b, float* ptr_result, cl::Buffer buffer_a,
+                cl::Buffer buffer_b, cl::Buffer buffer_result);
+void MatmulPt288x768(Tensor1dFFNB& out, const Tensor1d& in, const Tensor2dFFNA& w,
+                cl::CommandQueue q, cl::Kernel kernel_matmul_pt_288x, float* ptr_a,
+                float* ptr_b, float* ptr_result, cl::Buffer buffer_a,
+                cl::Buffer buffer_b, cl::Buffer buffer_result);
+```
+
+#### ② decode
+`decode.cpp`を開きます。  
+まずは、関数`Decode`の引数を変更します。  
+`#ifndef USE_CPU_ONLY`から`#endif // USE_CPU_ONLY`までの間の引数は、以下のものだけ残してコメントアウトか削除してください。  
+* cl::CommandQueue q
+* float* ptr_a
+* float* ptr_b
+* float* ptr_result
+* cl::Buffer buffer_a
+* cl::Buffer buffer_b
+* cl::Buffer buffer_result
+
+そして、`kernel_matmul_pt_288x`を追加します。
+```bash
+cl::Kernel kernel_matmul_pt_288x,
+```
+追加場所は`#ifndef USE_CPU_ONLY`から`#endif // USE_CPU_ONLY`までの間ならどこでもいいですが、kernelを宣言していた辺り（`q`の下、`kernel_~`をコメントアウトしている場合はその直後）に追加するのがいいです。  
+
+79行目付近にある`MatmulParaFPGA`をコメントアウトします。  
+代わりに、`MatmulPt288x288`を３つ追加してください。  
+`MatmulPt288x288`の最初の３つの引数`Tensor1d& out`、`const Tensor1d& in`、`const Tensor2dAttn& w`は、対応する`MatmulFPGA`やCPUの`Matmul`の引数を参考に記述してみてください。  
+例として、1つめの、QのMatmulPt288x288の引数は以下のようになります。  
+```bash
+	MatmulPt288x288(ctx.attn_wqx[i_layer], ctx.attn_norm[i_layer],
+               w.attn_wq[i_layer], q, kernel_matmul_pt_288x, ptr_a, ptr_b, ptr_result,
+               buffer_a, buffer_b, buffer_result);
+```
+
+144行目の`MatmulFPGA`もコメントアウトして`MatmulPt288x288`を代わりに追加します。  
+```bash
+    MatmulPt288x288(ctx.attn_out[i_layer], ctx.attn_val[i_layer], w.attn_wo[i_layer],
+               q, kernel_matmul_pt_288x, ptr_a, ptr_b, ptr_result, buffer_a, buffer_b,
+               buffer_result);
+```
+
+173行目と182行目の`MatmulFPGA`はコメントアウトしたら`MatmulPt288x768`を代わりに追加します。  
+173行目の方の`MatmulPt288x768`は以下のようにしてください。  
+```bash
+    MatmulPt288x768(ctx.ffn_w1x[i_layer], ctx.ffn_norm[i_layer], w.ffn_w1[i_layer],
+               q, kernel_matmul_pt_288x, ptr_a, ptr_b, ptr_result, buffer_a, buffer_b,
+               buffer_result);
+```
+182行目の方は自分で考えてみてください。  
+
+203行目のMatmulFPGAはFPGA内部リソース不足のため、CPUでやります。  
+コメントアウトして、Matmulを代わりに追加してください。  
+`#else`の下に`Matmul`という関数を呼び出しています。これは一番最初に試したswanをCPUのみで動かすときに実行される関数です。  
+今はFPGAで動作させるので`#ifndef`の方が呼ばれています。ここに`#else`と同じ`Matmul`を書けば、`Matmul`はCPUで実行されます。  
+
+これで`MatmulFPGA`の変更は終わりましたが、内部リソースが足りないため、他の計算はCPUでやります。  
+以下の関数を203行目の`Matmul`と同様に変更してください。  
+* 61行目付近の`RMSNormFPGA`  
+* 94行目付近の`RoPE`
+* 122行目付近の`Mul`
+* 130行目付近の`Softmax`
+* 153行目付近の`Add`
+* 164行目付近の`RMSNorm`
+* 194行目付近の`Mul`
+* 212行目付近の`Add`
+* 222行目付近の`RMSNorm`
 
