@@ -459,5 +459,8 @@ void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
 
 ```
 
+`kernel_matmul_pt_288x.cpp`を`swan_system_hw_link.prj`をビルドしてください。  
+
 ### 3.2 ホストコード変更
-① 
+① tensor_fpga
+
