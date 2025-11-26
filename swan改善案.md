@@ -591,3 +591,6 @@ cl::Kernel kernel_matmul_pt_288x,
 * 212行目付近の`Add`
 * 222行目付近の`RMSNorm`
 
+`decode.hpp`の`Decode`の引数も、`decode.cpp`と一致するように変更してください。  
+
+#### ③ main
