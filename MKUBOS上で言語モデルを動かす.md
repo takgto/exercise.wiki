@@ -102,8 +102,7 @@ swanのソースコードの内容についてはここでは触れません。
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)  
 最初にも示したこのサイトに詳細が書かれているので読んでみてください。  
 
-## 3. プラットフォームプロジェクトを作る
-mkubos_custom_pkgディレクトリに移動し、Vitisを起動します。  
+## 3. Vitis起動
 参考のサイトで使っているVitisと、PCに入れているVitisのバージョンが異なるため、`vitis &`で起動します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
@@ -128,7 +127,7 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 
 ## 4. カスタムプラットフォームを作る
 カスタムプラットフォームを作ります。
-以下のコマンドを使ってVitisを起動してください。  
+Vitisを起動できていなければ、以下のコマンドを使ってVitisを起動してください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
