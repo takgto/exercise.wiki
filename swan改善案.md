@@ -329,25 +329,25 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
     swan::Decode(token, pos, ctx_input, ctx_k_cache, ctx_v_cache,
                  ctx_final_norm, weights
 #ifndef USE_CPU_ONLY
-                 ,
-                 q,
-				 q1, q2, q3,
-				 kernel_matmul_1, kernel_matmul_2, kernel_matmul_3,
-				 kernel_mul,
-				 kernel_rmsnorm, kernel_softmax,
-                 kernel_add, kernel_rope,
-				 ptr_a, ptr_b, ptr_c, ptr_d, ptr_result, 
-				 ptr_a_1, ptr_b_1, ptr_result_1,
-				 ptr_a_2, ptr_b_2, ptr_result_2,
-				 ptr_a_3, ptr_b_3, ptr_result_3,
-                 ptr_result2,
-				 buffer_a, buffer_b,
-				 buffer_a_1, buffer_b_1,
-				 buffer_a_2, buffer_b_2,
-				 buffer_a_3, buffer_b_3,
-                 buffer_c, buffer_d, buffer_result,
-				 buffer_result_1, buffer_result_2, buffer_result_3,
-				 buffer_result2
+                ,
+                q,
+		q1, q2, q3,
+		kernel_matmul_1, kernel_matmul_2, kernel_matmul_3,
+		kernel_mul,
+		kernel_rmsnorm, kernel_softmax,
+                kernel_add, kernel_rope,
+		ptr_a, ptr_b, ptr_c, ptr_d, ptr_result, 
+		ptr_a_1, ptr_b_1, ptr_result_1,
+		ptr_a_2, ptr_b_2, ptr_result_2,
+		ptr_a_3, ptr_b_3, ptr_result_3,
+                ptr_result2,
+		buffer_a, buffer_b,
+		buffer_a_1, buffer_b_1,
+		buffer_a_2, buffer_b_2,
+		buffer_a_3, buffer_b_3,
+                buffer_c, buffer_d, buffer_result,
+		buffer_result_1, buffer_result_2, buffer_result_3,
+		buffer_result2
 #endif // USE_CPU_ONLY
     );
 ```
@@ -647,3 +647,13 @@ CPUで行う`kernel_mul``kernel_rmsnorm``kernel_softmax``kernel_add``kernel_rope
 508行目付近のバッファ開放を、`q`以外コメントアウトします。  
 525行目付近、finishも`q`以外コメントアウトします。  
 
+`main.cpp`を保存すれば、ソースコードの変更は完了です。  
+[MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「7. ホストプログラムをビルドする」や並列化と同様に、左上のExplorerのswan/swan.prjをダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドしてください。  
+
+### 3.3 実行
+ビルドが完了したら、更新したビットストリームと実行ファイルをMKUBOSに送ります。並列化と同じです。  
+* mkubos_swan/swan/Hardware/swan
+* mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
+
+swan.dtboとmodelディレクトリは変更の必要はありません。  
+ハードウェアを生成後、swan on FPGAを実行し、速度を比較してみてください。  
