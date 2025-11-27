@@ -104,11 +104,10 @@ swanのソースコードの内容についてはここでは触れません。
 
 ## 3. プラットフォームプロジェクトを作る
 mkubos_custom_pkgディレクトリに移動し、Vitisを起動します。  
-KV260のサイトで使っているVitisと、PCに入れているVitisのバージョンが異なるため、`vitis &`で起動します。  
+参考のサイトで使っているVitisと、PCに入れているVitisのバージョンが異なるため、`vitis &`で起動します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-cd mkubos_custom_pkg
 vitis &
 ```
 
@@ -128,15 +127,7 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
 
 ## 4. カスタムプラットフォームを作る
-最初に、CPUで動かすホストプログラムとFPGAに生成するカーネルを統括するアプリケーションプロジェクトを作成します。  
-アプリケーションプロジェクト用のディレクトリを作成します。  
-
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
-```bash
-mkdir mkubos_swan
-cd mkubos_swan
-```
-
+カスタムプラットフォームを作ります。
 以下のコマンドを使ってVitisを起動してください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
@@ -156,7 +147,7 @@ vitis &
 [Generate boot components]: オフ。ここでは、PetaLinux で生成されたブートコンポーネントを使用します。  
 [Finish] をクリックします。  
 
-[mkubos_swan]タブでソフトウェア設定を指定します。    
+[mkubos_custom]タブでソフトウェア設定を指定します。    
 [linux on psu_cortexa53]を選択し、[Browse] ボタンを使用して次のようにファイルおよびディレクトリを選択します。  
 [Bif file]: ドロップダウン アイコンをクリックして、[Generate BIF] を選択します。  
 [Boot Components Directory]: mkubos_custom_pkg/pfm/boot を選択し、[OK] をクリックします。  
