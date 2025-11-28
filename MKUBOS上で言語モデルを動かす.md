@@ -103,7 +103,7 @@ swanのソースコードの内容についてはここでは触れません。
 最初にも示したこのサイトに詳細が書かれているので読んでみてください。  
 
 ## 3. Vitis起動
-参考のサイトで使っているVitisと、PCに入れているVitisのバージョンが異なるため、`vitis &`で起動します。  
+`vitis &`でVitisを起動します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
