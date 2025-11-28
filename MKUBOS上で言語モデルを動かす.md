@@ -146,17 +146,18 @@ vitis &
 [Generate boot components]: オフ。ここでは、PetaLinux で生成されたブートコンポーネントを使用します。  
 [Finish] をクリックします。  
 
-[mkubos_custom]タブでソフトウェア設定を指定します。    
-[linux on psu_cortexa53]を選択し、[Browse] ボタンを使用して次のようにファイルおよびディレクトリを選択します。  
-[Bif file]: ドロップダウン アイコンをクリックして、[Generate BIF] を選択します。  
-[Boot Components Directory]: mkubos_custom_pkg/pfm/boot を選択し、[OK] をクリックします。  
-[FAT32 Partition Directory]: mkubos_custom_pkg/pfm/sd_dir を選択し、[OK] をクリックします。  
+[mkubos_custom]タブの左側の[linux on psu_cortexa53]をクリックします。  
 
-[Explorer]タブで mkubos_customと書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
+[mkubos_custom]タブの右側の次の３つの項目で、以下のようにファイルおよびディレクトリを選択します。  
+* [Bif file]の[Browse]ボタンの横の下向きの黒い三角アイコンをクリックして、[Generate BIF] を選択します。  
+* [Boot Components Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/boot`を選択し、[OK] をクリックします。  
+* [FAT32 Partition Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/sd_dir`を選択し、[OK] をクリックします。  
+
+[Explorer]タブで [mkubos_custom]と書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
 
 ## 5. swanアプリケーションプロジェクトを作る
 いよいよFPGAのプロジェクトを作成します。  
-mkubos_swanディレクトリに戻り、アプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、mkubos_swanがいいのではないかと思います。他の名前でもいいです。  
+`mkubos_swan`ディレクトリに戻り、アプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、`mkubos_swan`がいいのではないかと思います。他の名前でもいいです。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -165,7 +166,7 @@ mkdir mkubos_swan
 cd mkubos_swan
 ```
 
-mkubos_swanディレクトリで、Vitisを起動します。  
+`mkubos_swan`ディレクトリで、Vitisを起動します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -176,40 +177,41 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 
 `Create Application Project`を選択します。  
 `Next`を押した後、先程追加したプラットフォームの`mkubos_custom`を選択します。  
-Application Project Name を swan にします。この時、System project nameは自動的に swan_system になります。  
-`Sysroot Path`に配布した`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。  
+[Application Project Name]に「swan」と打ちます。この時、[System project name]は自動的に[swan_system]になります。確認できたら`Next`を押します。  
+`Sysroot Path`に配布したディレクトリにある`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。入力できたら`Next`を押します。  
 `Empty Application`を選択して`Finish`を押します。  
 
 ## 6. ビットストリームをビルドする
-左上の Explorer から swan_kernels/src を右クリックし、Import Sources を選択します。すると選択ウィンドウが開くので、Browse… で swan/srcディレクトリを選択し、kernel_*.cppと名前の付くファイルを追加します。  
-ファイルを追加できたら、左上のExplorerから swan_kernels/swan_kernels.prj を選択し、丸いアイコンの Add Hardware Functionsを押してkernel_*と名の付く関数を選択します。  
-カーネル関数を指定出来たら、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをダブルクリックします。swan_system_hw_linkタブが開くので、右上のActive build configurationをHardwareに変更して、金槌のアイコンをクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
-ビルドが完了すると、swan_system_hw_link/Hardware 以下に binary_container_1.xclbinが生成されています。これがビットストリームです。  
+左上の[Explorer]から[swan_kernels/src]を右クリックし、[Import Sources]を選択します。すると選択ウィンドウが開くので、[Browse…]で`swan/src`ディレクトリを選択し、`kernel_*.cpp`と名前の付くファイルを追加します。  
+ファイルを追加できたら、左上の[Explorer]から[swan_kernels/swan_kernels.prj]を選択し、丸いアイコンの[Add Hardware Functions]を押して`kernel_*`と名の付く関数を選択します。  
+カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、金槌のアイコンをクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
+ビルドが完了すると、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
 
 ## 7. ホストプログラムをビルドする
-左上のExplorerで、swan/src を右クリックし、Import Sources を選択します。swan/srcディレクトリを選択し、kernel_*i以外の関数を追加します。  
-左上のExplorerのswan/swan.prjをダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドします。  
-ビルドが完了すると、swan/Hardware以下に実行ファイルが生成されます。  
+左上の[Explorer]で、[swan/src]を右クリックし、[Import Sources]を選択します。[swan/src]ディレクトリを選択し、`kernel_*`以外の関数を追加します。  
+左上の[Explorer]の[swan/swan.prj]をダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドします。  
+ビルドが完了すると、[swan/Hardware]以下に実行ファイル`swan`が生成されます。  
 
 ## 8. MKUBOSに各種ファイルを転送する
 scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
-* mkubos_swan/swan/Hardware/swan
-* mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
-* swan.dtbo (渡したファイル)
-* modelディレクトリ
+* `mkubos_swan/swan/Hardware/swan`
+* `mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin`を`binary_container_1.bin`にリネームしたもの
+* `swan.dtbo` (渡したファイル)
+* `model`ディレクトリ
 
 MKUBOSをシリアルとイーサネットで接続します。  
 MobaXtermを起動して、まずシリアルでログインします。  
 ログインID：petalinux
 パスワード：petalinux
 
-アドレスを指定します。  
+以下のコマンドをMKUBOSのシリアルコンソールに入力して、IPアドレスを指定します。  
 
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
 sudo ifconfig eth0 192.168.1.100 netmask 255.255.255.0 up
 ```
 
+これで、イーサネットでPCとMKUBOSを接続できます。  
 転送には以下のコマンドを使ってください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
