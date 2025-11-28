@@ -110,7 +110,7 @@ swanのソースコードの内容についてはここでは触れません。
 vitis &
 ```
 
-- Vitisが開かない時はMobaXtermでVitisのGUIを開く設定ができていない可能性があります。以下の作業を行ってください。  
+Vitisが開かない時はMobaXtermでVitisのGUIを開く設定ができていない可能性があります。以下の作業を行ってください。  
 
 Mobaxtermで`start local terminal`ボタンをクリック  
 ![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
