@@ -81,7 +81,7 @@ wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O m
 wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin
 ```
 
-`model`ディレクトリが作れなかった時は、以下のドライブに`model.zip`があるのでダウンロードして使ってください。  
+`wget`コマンドが正常に動かなかった時は、以下のドライブに`model.zip`があるのでダウンロードして使ってください。  
 [MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
 
 ## 2. swan（LLM）をPCで試す。
