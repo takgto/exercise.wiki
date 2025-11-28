@@ -63,7 +63,7 @@ cd ~/mkubos_swan
 git clone git@github.com:turingmotors/swan.git
 ```
 
-swanがクローンできなかった時は、以下のドライブに`swan.zip`があるのでダウンロードして使ってください。  
+swanがクローンできなかった時は、先程のドライブに`swan.zip`があるのでダウンロードして使ってください。  
 [MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
 
 swanディレクトリに移動します。  
