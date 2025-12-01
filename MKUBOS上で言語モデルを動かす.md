@@ -186,17 +186,23 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 `Empty Application`を選択して`Finish`を押します。  
 
 ## 6. ビットストリームをビルドする
-左上の[Explorer]から[swan_kernels/src]を右クリックし、[Import Sources]を選択します。すると選択ウィンドウが開くので、[Browse…]で`swan/src`ディレクトリを選択し、`kernel_*.cpp`と名前の付くファイルを追加します。  
-ファイルを追加できたら、左上の[Explorer]から[swan_kernels/swan_kernels.prj]を選択し、丸いアイコンの[Add Hardware Functions]を押して`kernel_*`と名の付く関数を選択します。  
+左上の[Explorer]から[swan_kernels/src]を右クリックし、[Import Sources]を選択します。すると選択ウィンドウが開くので、[Browse…]で`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、`kernel_*.cpp`と名前の付くファイルのチェックボックスを選択して、[Finish]をクリックします。  
+
+すると[swan_kernels/src]にファイルを追加されます。左上の[Explorer]から[swan_kernels/swan_kernels.prj]をダブルクリックして表示される[swan_kernels]タブの丸いアイコンの[Add Hardware Functions]を押して`kernel_*`と名の付く関数を選択して、[OK]をクリックします。  
+
 カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、金槌のアイコンをクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
-ビルドが完了すると、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
+ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
 
 ## 7. ホストプログラムをビルドする
-左上の[Explorer]で、[swan/src]を右クリックし、[Import Sources]を選択します。[swan/src]ディレクトリを選択し、`kernel_*`以外の関数を追加します。  
+左上の[Explorer]で、[swan/src]を右クリックし、[Import Sources]を選択します。[Brouse...]をクリックして`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、今度は`kernel_*`以外のファイルのチェックボックスを選択して、[Finish]をクリックします。  
 左上の[Explorer]の[swan/swan.prj]をダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドします。  
-ビルドが完了すると、[swan/Hardware]以下に実行ファイル`swan`が生成されます。  
+ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan/Hardware]以下に実行ファイル`swan`が生成されます。  
 
 ## 8. MKUBOSに各種ファイルを転送する
+MKUBOSとPCを接続します。シリアルとイーサネットのポートがあるので授業用のPCと接続してください。  
+以下の写真を参考にしてください。  
+
+
 scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
 * `mkubos_swan/swan/Hardware/swan`
 * `mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin`を`binary_container_1.bin`にリネームしたもの
