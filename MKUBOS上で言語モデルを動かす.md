@@ -155,10 +155,13 @@ vitis &
 * [FAT32 Partition Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/sd_dir`を選択し、[OK] をクリックします。  
 
 [Explorer]タブで [mkubos_custom]と書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
+下の方にある[Console]に「Build Finished」と表示されたら成功です。  
+このVitisは閉じても大丈夫です。  
 
 ## 5. swanアプリケーションプロジェクトを作る
 いよいよFPGAのプロジェクトを作成します。  
-`mkubos_swan`ディレクトリに戻り、アプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、`mkubos_swan`がいいのではないかと思います。他の名前でもいいです。  
+コンソールを開きます。  
+`mkubos_swan`ディレクトリにアプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、`mkubos_swan`がいいのではないかと思います。他の名前でもいいです。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
