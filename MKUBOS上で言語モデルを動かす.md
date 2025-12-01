@@ -133,16 +133,17 @@ Vitisを起動できていなければ、以下のコマンドを使ってVitis�
 ```bash
 vitis &
 ```
-ワークスペース ディレクトリとして`mkubos_custom_pkg`ディレクトリを選択します。  
+ワークスペース ディレクトリとして[Browse...]ボタンをクリックして`mkubos_custom_pkg`ディレクトリを選択します。  
+[Lounch]ボタンをクリックします。  
 
 新しいプラットフォーム プロジェクトを作成します。  
 [Create platform project]または[File] → [New] → [Platform Project] をクリックし、プラットフォーム プロジェクトを作成します。  
-プロジェクト名を入力します。この例の場合、「mkubos_custom」と入力します。[Next] をクリックします。  
+[Platform project name:]にプロジェクト名を入力します。この例の場合、「mkubos_custom」と入力します。[Next] をクリックします。  
 [Platform] ページで次を実行します。  
-[Browse] ボタンをクリックし、mkubos_cutom_pkgディレクトリにあるsystem_wrapper.xsa を選択します。  
-オペレーティング システムを [linux] に設定します。  
-プロセッサを [psu_cortexa53] に設定します。  
-アーキテクチャを [64-bit] に設定します。  
+[XSA File:]の[Browse] ボタンをクリックし、mkubos_cutom_pkgディレクトリにあるsystem_wrapper.xsa を選択します。  
+[Operating system:]を [linux] に設定します。  
+[Processor:]を [psu_cortexa53] に設定します。  
+[Architecture:]を [64-bit] に設定します。  
 [Generate boot components]: オフ。ここでは、PetaLinux で生成されたブートコンポーネントを使用します。  
 [Finish] をクリックします。  
 
