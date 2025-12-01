@@ -232,7 +232,7 @@ scp swan.dtbo petalinux@192.168.137.67:~
 scp -r model petalinux@192.168.137.67:~
 ```
 
-## 9. MKUBOSににswanハードウェアを生成する
+## 9. MKUBOSにswanハードウェアを生成する
 以下のコマンドを使ってハードウェアを生成します。  
 
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
