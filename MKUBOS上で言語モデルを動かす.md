@@ -138,6 +138,7 @@ vitis &
 
 新しいプラットフォーム プロジェクトを作成します。  
 [Create platform project]または[File] → [New] → [Platform Project] をクリックし、プラットフォーム プロジェクトを作成します。  
+![Image](https://github.com/user-attachments/assets/6ee5c43a-8a2d-455a-8734-abfcc46c9487)  
 [Platform project name:]にプロジェクト名を入力します。この例の場合、「mkubos_custom」と入力します。[Next] をクリックします。  
 [Platform] ページで次を実行します。  
 [XSA File:]の[Browse] ボタンをクリックし、mkubos_cutom_pkgディレクトリにあるsystem_wrapper.xsa を選択します。  
@@ -177,9 +178,11 @@ cd mkubos_swan
 vitis -workspace .
 ```
 Vitisが起動したら、まず`Add Custom Platform`を選択します。  
+![Image](https://github.com/user-attachments/assets/0ad12d67-ee51-4816-9eb1-a9fb65bfd230)  
 `＋`ボタンを押して、`mkubos_custom_pkg/mkubos_custom`ディレクトリに移動して、`Open`を押します。`OK`を押して閉じます。  
 
 `Create Application Project`を選択します。  
+![Image](https://github.com/user-attachments/assets/3dcfcfcd-5a61-4cc8-b3be-40fa1860af82)  
 先程追加したプラットフォームの`mkubos_custom`を選択して`Next`をクリックします。  
 [Application Project Name]に「swan」と打ちます。この時、[System project name]は自動的に[swan_system]になります。確認できたら`Next`を押します。  
 `Sysroot Path`に配布したディレクトリにある`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。入力できたら`Next`を押します。  
