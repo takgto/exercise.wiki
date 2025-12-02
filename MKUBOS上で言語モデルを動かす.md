@@ -152,8 +152,11 @@ vitis &
 
 [mkubos_custom]タブの右側の次の３つの項目で、以下のようにファイルおよびディレクトリを選択します。  
 * [Bif file]の[Browse]ボタンの横の下向きの黒い三角アイコンをクリックして、[Generate BIF] を選択します。  
+![Image](https://github.com/user-attachments/assets/ab62b1eb-1816-430c-adc5-ed137b8c4520)  
 * [Boot Components Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/boot`を選択し、[OK] をクリックします。  
+![Image](https://github.com/user-attachments/assets/92bd61b2-5ec8-47d2-b642-e76202232c2e)  
 * [FAT32 Partition Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/sd_dir`を選択し、[OK] をクリックします。  
+![Image](https://github.com/user-attachments/assets/1cbb4e39-6841-465b-ace9-c514e3455efd)  
 
 [Explorer]タブで [mkubos_custom]と書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
 下の方にある[Console]に「Build Finished」と表示されたら成功です。  
@@ -184,20 +187,25 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 `Create Application Project`を選択します。  
 ![Image](https://github.com/user-attachments/assets/3dcfcfcd-5a61-4cc8-b3be-40fa1860af82)  
 先程追加したプラットフォームの`mkubos_custom`を選択して`Next`をクリックします。  
+![image](https://github.com/user-attachments/assets/0e9df052-126b-4675-b8f4-f3923be40725)  
 [Application Project Name]に「swan」と打ちます。この時、[System project name]は自動的に[swan_system]になります。確認できたら`Next`を押します。  
 `Sysroot Path`に配布したディレクトリにある`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。入力できたら`Next`を押します。  
 `Empty Application`を選択して`Finish`を押します。  
 
 ## 6. ビットストリームをビルドする
 左上の[Explorer]から[swan_kernels/src]を右クリックし、[Import Sources]を選択します。すると選択ウィンドウが開くので、[Browse…]で`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、`kernel_*.cpp`と名前の付くファイルのチェックボックスを選択して、[Finish]をクリックします。  
-
-すると[swan_kernels/src]にファイルを追加されます。左上の[Explorer]から[swan_kernels/swan_kernels.prj]をダブルクリックして表示される[swan_kernels]タブの丸いアイコンの[Add Hardware Functions]を押して`kernel_*`と名の付く関数を選択して、[OK]をクリックします。  
-
+![image](https://github.com/user-attachments/assets/c7df0553-8409-413d-be22-bce3f99cf8ae)  
+すると[swan_kernels/src]にファイルを追加されます。左上の[Explorer]から[swan_kernels/swan_kernels.prj]をダブルクリックして表示される[swan_kernels]タブの丸いアイコンの[Add Hardware Functions]を押します。  
+![Image](https://github.com/user-attachments/assets/b4812709-5caf-406b-a445-bfa244f95401)  
+`kernel_*`と名の付く関数を選択して、[OK]をクリックします。  
+![image](https://github.com/user-attachments/assets/a06f2265-320e-45f7-b430-82c625180789)  
+![image](https://github.com/user-attachments/assets/a69fec0b-3b45-4c83-8c73-ec3db6b848b7)  
 カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、金槌のアイコンをクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
 
 ## 7. ホストプログラムをビルドする
 左上の[Explorer]で、[swan/src]を右クリックし、[Import Sources]を選択します。[Brouse...]をクリックして`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、今度は`kernel_*`以外のファイルのチェックボックスを選択して、[Finish]をクリックします。  
+![image](https://github.com/user-attachments/assets/7a8ca52c-71c8-4d78-b25b-bd82832f4ccb)  
 左上の[Explorer]の[swan/swan.prj]をダブルクリックした後、金槌アイコンをクリックしてホストプログラムをビルドします。  
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan/Hardware]以下に実行ファイル`swan`が生成されます。  
 
