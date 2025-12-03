@@ -212,7 +212,7 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 ## 8. MKUBOSに各種ファイルを転送する
 MKUBOSとPCを接続します。シリアルとイーサネットのポートがあるので授業用のPCと接続してください。  
 以下の写真を参考にしてください。  
-
+![Image](https://github.com/user-attachments/assets/f53744d9-0520-461c-9dc7-0850116e2cd4)  
 
 scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
 * `mkubos_swan/swan/Hardware/swan`
@@ -220,7 +220,8 @@ scpコマンドを用いて、MKUBOSに以下のファイルを転送します�
 * `swan.dtbo` (渡したファイル)
 * `model`ディレクトリ
 
-MKUBOSをシリアルとイーサネットで接続します。  
+MKUBOSをシリアルとイーサネットで接続します。電源のスイッチを入れると基板のLEDが点灯してFPGAのファンが回ります。  
+
 MobaXtermを起動して、まずシリアルでログインします。  
 ログインID：petalinux
 パスワード：petalinux
