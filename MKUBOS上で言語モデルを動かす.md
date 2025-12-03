@@ -30,7 +30,7 @@ cd mkubos_swan
 ```
 等。  
 
-渡したファイルはGUIまたは`cp`コマンドを使ってUbuntuに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
+渡したファイルはGUIまたは`cp`コマンドを使って`mkubos_swan`ディレクトリに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -215,10 +215,10 @@ MKUBOSとPCを接続します。シリアルとイーサネットのポートが
 ![Image](https://github.com/user-attachments/assets/f53744d9-0520-461c-9dc7-0850116e2cd4)  
 
 scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
-* `mkubos_swan/swan/Hardware/swan`
-* `mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin`を`binary_container_1.bin`にリネームしたもの
-* `swan.dtbo` (渡したファイル)
-* `model`ディレクトリ
+* `~/mkubos_swan/mkubos_swan/swan/Hardware/swan`
+* `~/mkubos_swan/mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin`を`binary_container_1.bin`にリネームしたもの
+* `~/mkubos_swan/swan.dtbo` (ドライブにあるファイル)
+* `~/mkubos_swan/swan/model`ディレクトリ
 
 MKUBOSをシリアルとイーサネットで接続します。電源のスイッチを入れると基板のLEDが点灯してFPGAのファンが回ります。  
 
@@ -234,14 +234,14 @@ sudo ifconfig eth0 192.168.1.100 netmask 255.255.255.0 up
 ```
 
 これで、イーサネットでPCとMKUBOSを接続できます。  
-転送には以下のコマンドを使ってください。  
+転送には以下のコマンドを使ってください。ファイルのパスが異なる場合は適宜変更してください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-scp swan petalinux@192.168.137.67:~
-scp binary_container_1.bin petalinux@192.168.137.67:~
-scp swan.dtbo petalinux@192.168.137.67:~
-scp -r model petalinux@192.168.137.67:~
+scp swan/Hardware/swan petalinux@192.168.137.67:~
+scp swan_system_hw_link/Hardware/binary_container_1.xclbin petalinux@192.168.137.67:~/binary_container_1.bin
+scp ../swan.dtbo petalinux@192.168.137.67:~
+scp -r ../swan/model petalinux@192.168.137.67:~
 ```
 
 ## 9. MKUBOSにswanハードウェアを生成する
