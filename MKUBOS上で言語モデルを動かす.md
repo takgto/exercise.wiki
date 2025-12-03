@@ -189,7 +189,7 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 先程追加したプラットフォームの`mkubos_custom`を選択して`Next`をクリックします。  
 ![image](https://github.com/user-attachments/assets/0e9df052-126b-4675-b8f4-f3923be40725)  
 [Application Project Name]に「swan」と打ちます。この時、[System project name]は自動的に[swan_system]になります。確認できたら`Next`を押します。  
-`Sysroot Path`に配布したディレクトリにある`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。入力できたら`Next`を押します。  
+`Sysroot Path`の[Brouse...]ボタンを押して、配布したディレクトリにある`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。入力できたら`Next`を押します。  
 `Empty Application`を選択して`Finish`を押します。  
 
 ## 6. ビットストリームをビルドする
