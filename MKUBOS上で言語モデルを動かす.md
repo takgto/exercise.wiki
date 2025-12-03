@@ -230,7 +230,7 @@ MobaXtermを起動して、まずシリアルでログインします。
 
 ![serial小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/14abc4b9-0c4a-4e88-8822-065579c94fa0)
 ```bash
-sudo ifconfig eth0 192.168.1.100 netmask 255.255.255.0 up
+sudo ifconfig eth0 192.168.1.101 netmask 255.255.255.0 up
 ```
 
 これで、イーサネットでPCとMKUBOSを接続できます。  
@@ -238,10 +238,10 @@ sudo ifconfig eth0 192.168.1.100 netmask 255.255.255.0 up
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
-scp swan/Hardware/swan petalinux@192.168.1.100:~
-scp swan_system_hw_link/Hardware/binary_container_1.xclbin petalinux@192.168.1.100:~/binary_container_1.bin
-scp ../swan.dtbo petalinux@192.168.1.100:~
-scp -r ../swan/model petalinux@192.168.1.100:~
+scp swan/Hardware/swan petalinux@192.168.1.101:~
+scp swan_system_hw_link/Hardware/binary_container_1.xclbin petalinux@192.168.1.101:~/binary_container_1.bin
+scp ../swan.dtbo petalinux@192.168.1.101:~
+scp -r ../swan/model petalinux@192.168.1.101:~
 ```
 
 ## 9. MKUBOSにswanハードウェアを生成する
