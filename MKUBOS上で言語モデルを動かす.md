@@ -128,6 +128,7 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 ## 4. カスタムプラットフォームを作る
 カスタムプラットフォームを作ります。
 Vitisを起動できていなければ、以下のコマンドを使ってVitisを起動してください。  
+この時、Vitisは2022.2を使ってください。起動時、またはHelpのAbout Vitis IDEで確認できます。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
