@@ -153,9 +153,9 @@ vitis &
 [mkubos_custom]タブの右側の次の３つの項目で、以下のようにファイルおよびディレクトリを選択します。  
 * [Bif file]の[Browse]ボタンの横の下向きの黒い三角アイコンをクリックして、[Generate BIF] を選択します。  
 ![Image](https://github.com/user-attachments/assets/ab62b1eb-1816-430c-adc5-ed137b8c4520)  
-* [Boot Components Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/boot`を選択し、[OK] をクリックします。  
+* [Boot Components Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/boot`を選択し、[Open] をクリックします。  
 ![Image](https://github.com/user-attachments/assets/92bd61b2-5ec8-47d2-b642-e76202232c2e)  
-* [FAT32 Partition Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/sd_dir`を選択し、[OK] をクリックします。  
+* [FAT32 Partition Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/sd_dir`を選択し、[Open] をクリックします。  
 ![Image](https://github.com/user-attachments/assets/1cbb4e39-6841-465b-ace9-c514e3455efd)  
 
 [Explorer]タブで [mkubos_custom]と書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
