@@ -103,7 +103,12 @@ sp=kernel_matmul_3.i_mat:HP2
 sp=kernel_matmul_3.o_vec:HP2
 ```
 
-`connectivity.cfg`ファイルを適当な場所に置き、`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で以下の画面のようにオプションを追加します。  
+`connectivity.cfg`ファイルは`mkubos_swan/swan_system_hw_link`ディレクトリに置きます。`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で`V++ Dernel Linker`の`Miscellaneous`をクリックします。右側にある`Other flags`の横の緑の＋のボタン（`Add`ボタンです。下の画像を参照してください）を押すと、ウィンドウが出てくるので、空欄に以下のように記入してコンパイルオプションに追加してください。  
+```bash
+--config ../connectivity.cfg
+```
+`OK`ボタンを押してウィンドウを閉じます。Settingウィンドウの下の方にある`Apply and Close`ボタンを押してオプションを反映させます。  
+
 [MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「6.ビットストリームをビルドする」でやったように、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをクリックしてから金槌のアイコンをクリックしてビットストリームのビルドを行ってください。  
 
 ### 2.2 ホストコード変更
