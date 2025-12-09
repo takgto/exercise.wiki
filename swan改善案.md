@@ -54,7 +54,7 @@ Profile機能がONになっていると、実行時間が長くなる傾向が�
 
 できた２つのファイルを自PCに移動します。  
 ```bash
-scp petalinux@192.168.1.101:~/xrt.run_summar .
+scp petalinux@192.168.1.101:~/xrt.run_summary .
 scp petalinux@192.168.1.101:~/summary.csv .
 ```
 
