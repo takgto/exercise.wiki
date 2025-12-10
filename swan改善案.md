@@ -473,6 +473,7 @@ void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
 ```
 
 `kernel_matmul_pt_288x.cpp`を保存します。  
+`kernel_matmul_pt_288x.cpp`を`swan_kernels/src`にインポートします。  
 [swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除します。その後、`swan_system_hw_link.prj`をビルドしてください。  
 
 ### 3.2 ホストコード変更
