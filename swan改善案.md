@@ -53,6 +53,7 @@ Profile機能がONになっていると、実行時間が長くなる傾向が�
 `xrt.run_summary`と`summary.csv`と`opencl_trace.csv`というファイルがMKUBOSのswanの実行場所にできます。  
 
 できた３つのファイルを自PCに移動します。  
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 scp petalinux@192.168.1.101:~/xrt.run_summary .
 scp petalinux@192.168.1.101:~/summary.csv .
@@ -60,6 +61,7 @@ scp petalinux@192.168.1.101:~/opencl_trace.csv .
 ```
 
 `xrt.run_summar`と`summary.csv`を置いた場所で以下のコマンドを実行します。  
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 vitis_analyzer xrt.run_summary &
 ```
