@@ -159,7 +159,7 @@ vitis &
 * [FAT32 Partition Directory]の[Browse]ボタンを押して、`mkubos_custom_pkg/pfm/sd_dir`を選択し、[Open] をクリックします。  
 ![Image](https://github.com/user-attachments/assets/1cbb4e39-6841-465b-ace9-c514e3455efd)  
 
-[Explorer]タブで [mkubos_custom]と書いてあるところを触り、[Build] ボタン（金槌のボタン）をクリックしてプラットフォームを生成します。  
+[Explorer]タブで [mkubos_custom]と書いてあるところを触り、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてプラットフォームを生成します。  
 下の方にある[Console]に「Build Finished」と表示されたら成功です。  
 このVitisは閉じても大丈夫です。  
 
@@ -201,13 +201,13 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 `kernel_*`と名の付く関数を選択して、[OK]をクリックします。  
 ![image](https://github.com/user-attachments/assets/a06f2265-320e-45f7-b430-82c625180789)  
 ![image](https://github.com/user-attachments/assets/a69fec0b-3b45-4c83-8c73-ec3db6b848b7)  
-カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、金槌のアイコン![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
+カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
 
 ## 7. ホストプログラムをビルドする
 左上の[Explorer]で、[swan/src]を右クリックし、[Import Sources]を選択します。[Brouse...]をクリックして`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、今度は`kernel_*`以外のファイルのチェックボックスを選択して、[Finish]をクリックします。  
 ![image](https://github.com/user-attachments/assets/7a8ca52c-71c8-4d78-b25b-bd82832f4ccb)  
-左上の[Explorer]の[swan/swan.prj]をダブルクリックした後、金槌アイコン![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてホストプログラムをビルドします。  
+左上の[Explorer]の[swan/swan.prj]をダブルクリックした後、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてホストプログラムをビルドします。  
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan/Hardware]以下に実行ファイル`swan`が生成されます。  
 
 ## 8. MKUBOSに各種ファイルを転送する
