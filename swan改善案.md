@@ -364,7 +364,6 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 ```
 `main.cpp`を保存すれば、ソースコードの変更は完了です。  
 
-[swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除してください。  
 [MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「7. ホストプログラムをビルドする」と同様に、左上のExplorerのswan/swan.prjをダブルクリックした後、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてホストプログラムをビルドしてください。  
 
 
@@ -473,7 +472,8 @@ void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
 
 ```
 
-`kernel_matmul_pt_288x.cpp`を`swan_system_hw_link.prj`をビルドしてください。  
+`kernel_matmul_pt_288x.cpp`を保存します。  
+[swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除します。その後、`swan_system_hw_link.prj`をビルドしてください。  
 
 ### 3.2 ホストコード変更
 #### ① tensor_fpga
@@ -663,7 +663,6 @@ CPUで行う`kernel_mul``kernel_rmsnorm``kernel_softmax``kernel_add``kernel_rope
 
 `main.cpp`を保存すれば、ソースコードの変更は完了です。  
 
-[swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除してください。  
 [MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「7. ホストプログラムをビルドする」や並列化と同様に、左上のExplorerのswan/swan.prjをダブルクリックした後、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてホストプログラムをビルドしてください。  
 
 ### 3.3 実行
