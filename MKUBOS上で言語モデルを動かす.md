@@ -203,6 +203,7 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 ![image](https://github.com/user-attachments/assets/a69fec0b-3b45-4c83-8c73-ec3db6b848b7)  
 カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
+もし、「Build Finished」と表示されず、左上の[Explorer]の[swan_system_hw_link]ディレクトリに×が出ている時は、[swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除してください。その後、再度[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてみてください。  
 
 ## 7. ホストプログラムをビルドする
 左上の[Explorer]で、[swan/src]を右クリックし、[Import Sources]を選択します。[Brouse...]をクリックして`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、今度は`kernel_*`以外のファイルのチェックボックスを選択して、[Finish]をクリックします。  
