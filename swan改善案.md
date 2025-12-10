@@ -210,13 +210,11 @@ float* ptr_a_2, float* ptr_b_2, float* ptr_result_2,
 float* ptr_a_3, float* ptr_b_3, float* ptr_result_3,
 ```
 ```bash
-cl::Buffer buffer_a_1, cl::Buffer buffer_b_1,
-cl::Buffer buffer_a_2, cl::Buffer buffer_b_2,
-cl::Buffer buffer_a_3, cl::Buffer buffer_b_3,
+cl::Buffer buffer_a_1, cl::Buffer buffer_b_1, cl::Buffer buffer_result_1,
+cl::Buffer buffer_a_2, cl::Buffer buffer_b_2, cl::Buffer buffer_result_2,
+cl::Buffer buffer_a_3, cl::Buffer buffer_b_3, cl::Buffer buffer_result_3,
 ```
-```bash
-cl::Buffer buffer_result_1, cl::Buffer buffer_result_2, cl::Buffer buffer_result_3,
-```
+
 以上で引数の修正が完了しました。  
 
 `matmul`の関数呼び出しを変更します。58行目付近の`MatmulFPGA`を３回呼び出しているところを削除（コメントアウト）して、matmulを並列で行う関数`MatmulParaFPGA`を追加します。  
