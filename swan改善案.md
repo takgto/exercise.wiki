@@ -218,8 +218,9 @@ float* ptr_a_3, float* ptr_b_3, float* ptr_result_3,
 ```bash
 cl::Buffer buffer_a_1, cl::Buffer buffer_b_1, cl::Buffer buffer_result_1,
 cl::Buffer buffer_a_2, cl::Buffer buffer_b_2, cl::Buffer buffer_result_2,
-cl::Buffer buffer_a_3, cl::Buffer buffer_b_3, cl::Buffer buffer_result_3,
+cl::Buffer buffer_a_3, cl::Buffer buffer_b_3, cl::Buffer buffer_result_3
 ```
+引数の最後には`,`はつけてはいけません。なので、上の`buffer_result_3`の後には`,`がないです。代わりに、`buffer_result2`の後に`,`をつけてください。  
 
 以上で引数の修正が完了しました。  
 
