@@ -610,7 +610,7 @@ cl::Kernel kernel_matmul_pt_288x,
 79行目付近にある`MatmulParaFPGA`をコメントアウトします。  
 代わりに、`MatmulPt288x288`を３つ追加してください。  
 `MatmulPt288x288`の最初の３つの引数`Tensor1d& out`、`const Tensor1d& in`、`const Tensor2dAttn& w`は、対応する`MatmulFPGA`やCPUの`Matmul`の引数を参考に記述してみてください。  
-例として、1つめの、QのMatmulPt288x288の引数は以下のようになります。  
+例として、1つめの`MatmulPt288x288`の引数は以下のようになります。  
 ```bash
 	MatmulPt288x288(ctx.attn_wqx[i_layer], ctx.attn_norm[i_layer],
                w.attn_wq[i_layer], q, kernel_matmul_pt_288x, ptr_a, ptr_b, ptr_result,
@@ -633,8 +633,8 @@ cl::Kernel kernel_matmul_pt_288x,
 ```
 182行目の方は自分で考えてみてください。  
 
-203行目のMatmulFPGAはFPGA内部リソース不足のため、CPUでやります。  
-コメントアウトして、Matmulを代わりに追加してください。  
+203行目の`MatmulFPGA`はFPGA内部リソース不足のため、CPUでやります。  
+コメントアウトして、`Matmul`を代わりに追加してください。  
 `#else`の下に`Matmul`という関数を呼び出しています。これは一番最初に試したswanをCPUのみで動かすときに実行される関数です。  
 今はFPGAで動作させるので`#ifndef`の方が呼ばれています。ここに`#else`と同じ`Matmul`を書けば、`Matmul`はCPUで実行されます。  
 
