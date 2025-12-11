@@ -253,6 +253,8 @@ scp -r ../swan/model petalinux@192.168.1.101:~
 ```bash
 sudo fpgautil -b binary_container_1.bin -o swan.dtbo
 ```
+![image](https://github.com/user-attachments/assets/a9179a68-6764-44be-8572-262e057c41b4)  
+
 
 ## 10. swan on FPGAを実行する
 以下のコマンドでswanを実行します。  
@@ -261,3 +263,4 @@ sudo fpgautil -b binary_container_1.bin -o swan.dtbo
 ```bash
 ./swan
 ```
+![image](https://github.com/user-attachments/assets/a8de3c9b-4300-454f-b15f-63de4925c28f)  
