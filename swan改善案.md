@@ -373,8 +373,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
   OCL_CHECK(err, err = q.enqueueUnmapMemObject(buffer_a, ptr_a));
   OCL_CHECK(err, err = q.enqueueUnmapMemObject(buffer_b, ptr_b));
   OCL_CHECK(err, err = q.enqueueUnmapMemObject(buffer_result, ptr_result));
-
- OCL_CHECK(err, err = q.finish());
+  OCL_CHECK(err, err = q.finish());
 ```
 ここに、以下の記述を追加します。
 ```bash
