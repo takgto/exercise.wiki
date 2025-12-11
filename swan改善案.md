@@ -69,10 +69,16 @@ vitis_analyzer xrt.run_summary &
 ```
 
 Summaryを確認しましょう。  
-画像
+![image](https://github.com/user-attachments/assets/e9380fed-170f-4c03-a16c-0864aab48bb2)  
+
 
 Timeline Traceを確認しましょう。
-画像
+![image](https://github.com/user-attachments/assets/4c73e165-cd77-4b9e-bdbc-81cb6109167a)  
+
+![image](https://github.com/user-attachments/assets/a995a993-0b78-485c-8bff-ee8d068aacb4)  
+赤枠のアイコンで見たい波形を見ることができます。  
+例えば、虫眼鏡に＋のアイコンを何回かクリックすると以下のように波形が拡大表示されます。拡大されるときの中心はマーカー（赤い矢印）です。マーカーはドラッグして動かすこともできます。  
+![image](https://github.com/user-attachments/assets/c3f91d62-d8f2-4205-9026-aed9a85a49d2)  
 
 ## 2. 並列化
 Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間がかかっていることがわかります。  
