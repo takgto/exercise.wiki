@@ -242,9 +242,12 @@ cl::Buffer buffer_a_3, cl::Buffer buffer_b_3, cl::Buffer buffer_result_3
 ```
 
 上記の並列化したい箇所以外のmatmulFPGAを呼び出しているところで、kernel_matmulではなくkernel_matmul_1を使うように変更します。  
-４か所あります。以下のように引数を変更してください。  
+例えば、以下のようにMatmulFPGAを呼び出しているところがあります。  
 ```bash
     MatmulFPGA(ctx.attn_out[i_layer], ctx.attn_val[i_layer], w.attn_wo[i_layer],
+```
+４か所あります。以下のように引数を変更してください。  
+```bash
                q1, kernel_matmul_1, ptr_a_1, ptr_b_1, ptr_result_1, buffer_a_1, buffer_b_1,
                buffer_result_1);
 ```
