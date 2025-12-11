@@ -333,7 +333,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 バッファをマップしてポインタを格納します。CPUがFPGAのメモリを読み書きできるようになります。  
 既に記述されている他のバッファを参考に、`q1`、`q2`、`q3`についてマップします。  
 例えば、`q1`については`ptr_a_1`、`ptr_b_1`、`ptr_result_1`を設定します。  
-`ptr_a_1`について、例を示します。  
+`q1`についての例を示します。  
 ```bash
   OCL_CHECK(err, ptr_a_1 = (float*)q1.enqueueMapBuffer(
 			buffer_a_1, CL_TRUE, CL_MAP_WRITE, 0, size_in_bytes, NULL,
