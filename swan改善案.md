@@ -303,8 +303,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
   // Matmul Buffer 1
   OCL_CHECK(err, cl::Buffer buffer_a_1(context, CL_MEM_READ_ONLY, size_in_bytes,
                                        NULL, &err));
-  OCL_CHECK(err,
-              cl::Buffer buffer_b_1(context, CL_MEM_READ_ONLY,
+  OCL_CHECK(err, cl::Buffer buffer_b_1(context, CL_MEM_READ_ONLY,
                                   size_in_bytes * size_in_bytes, NULL, &err));
   OCL_CHECK(err, cl::Buffer buffer_result_1(context, CL_MEM_WRITE_ONLY,
                                             size_in_bytes, NULL, &err));
@@ -312,7 +311,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 270行目付近に`kernel_matmul`の引数を設定している記述があるので、これを削除して代わりに`kernel_matmul_1`、`kernel_matmul_2`、`kernel_matmul_3`の引数を割り当てます。  
 `kernel_matmul_1`の記述例を示します。`kernel_matmul_2`、`kernel_matmul_3`用の記述も作って追加してください。  
 ```bash
-  OCL_CHECK(err, err = kernel_matmul_1.setArg(0, buffer_a_1));
+	OCL_CHECK(err, err = kernel_matmul_1.setArg(0, buffer_a_1));
 	OCL_CHECK(err, err = kernel_matmul_1.setArg(1, buffer_b_1));
 	OCL_CHECK(err, err = kernel_matmul_1.setArg(2, buffer_result_1));
 	OCL_CHECK(err, err = kernel_matmul_1.setArg(3, swan::kDim));
