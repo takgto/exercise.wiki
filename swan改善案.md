@@ -336,14 +336,14 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 `q1`についての例を示します。  
 ```bash
   OCL_CHECK(err, ptr_a_1 = (float*)q1.enqueueMapBuffer(
-			buffer_a_1, CL_TRUE, CL_MAP_WRITE, 0, size_in_bytes, NULL,
-			NULL, &err));
+                     buffer_a_1, CL_TRUE, CL_MAP_WRITE, 0, size_in_bytes, NULL,
+                     NULL, &err));
   OCL_CHECK(err, ptr_b_1 = (float*)q1.enqueueMapBuffer(
-			buffer_b_1, CL_TRUE, CL_MAP_WRITE, 0, size_in_bytes * size_in_bytes,
-			NULL, NULL, &err));
+                     buffer_b_1, CL_TRUE, CL_MAP_WRITE, 0,
+                     size_in_bytes * size_in_bytes, NULL, NULL, &err));
   OCL_CHECK(err, ptr_result_1 = (float*)q1.enqueueMapBuffer(
-	                buffer_result_1, CL_TRUE, CL_MAP_READ, 0, size_in_bytes,
-	                NULL, NULL, &err));
+                     buffer_result_1, CL_TRUE, CL_MAP_READ, 0, size_in_bytes,
+                     NULL, NULL, &err));
 ```
 339行目付近に`Decode`関数があるので、引数を書き換えます。  
 ```bash
