@@ -703,6 +703,11 @@ CPUで行う`kernel_mul`、`kernel_rmsnorm`、`kernel_softmax`、`kernel_add`、
 * buffer_b
 * buffer_result
 
+`Decode`の引数と同じ位置に`kernel_matmul_pt_288x`の引数を追加してください。  
+```bash
+kernel_matmul_pt_288x,
+```
+
 508行目付近のバッファ開放を、`q`以外コメントアウトします。  
 525行目付近、finishも`q`以外コメントアウトします。  
 
