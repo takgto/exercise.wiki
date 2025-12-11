@@ -262,7 +262,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 			float* ptr_a_3, float* ptr_b_3, float* ptr_result_3,
 			cl::Buffer buffer_a, cl::Buffer buffer_b,
 			cl::Buffer buffer_c, cl::Buffer buffer_d, cl::Buffer buffer_result,
-                        cl::Buffer buffer_result2,
+			cl::Buffer buffer_result2,
 			cl::Buffer buffer_a_1, cl::Buffer buffer_b_1, cl::Buffer buffer_result_1,
 			cl::Buffer buffer_a_2, cl::Buffer buffer_b_2, cl::Buffer buffer_result_2,
 			cl::Buffer buffer_a_3, cl::Buffer buffer_b_3, cl::Buffer buffer_result_3
