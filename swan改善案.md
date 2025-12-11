@@ -655,9 +655,9 @@ cl::Kernel kernel_matmul_pt_288x,
 #### ③ main
 `main.cpp`を変更します。並列化後の`main.cpp`を開きます。  
 
-162行目付近の、並列化で追加したCommandQueueの`q1``q2``q3`の宣言をコメントアウトします。  
-その直後の追加したカーネルの宣言`kernel_matmul_1``kernel_matmul_2``kernel_matmul_3`もコメントアウトします。  
-CPUで行う`kernel_mul``kernel_rmsnorm``kernel_softmax``kernel_add``kernel_rope`もコメントアウトします。  
+162行目付近の、並列化で追加したCommandQueueの`q1`、`q2`、`q3`の宣言をコメントアウトします。  
+その直後の追加したカーネルの宣言`kernel_matmul_1`、`kernel_matmul_2`、`kernel_matmul_3`もコメントアウトします。  
+CPUで行う`kernel_mul`、`kernel_rmsnorm`、`kernel_softmax`、`kernel_add`、`kernel_rope`もコメントアウトします。  
 代わりに、`kernel_matmul_pt_288x`の宣言を追加します。  
 ```bash
   cl::Kernel kernel_matmul_pt_288x;
@@ -670,10 +670,10 @@ CPUで行う`kernel_mul``kernel_rmsnorm``kernel_softmax``kernel_add``kernel_rope
 //                                            // CL_QUEUE_PROFILING_ENABLE, &err));
 //                                            CL_QUEUE_PROFILING_ENABLE  /*| CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE*/, &err));
 ```
-`q1``q2``q3`をコメントアウトします。  
+`q1`、`q2`、`q3`をコメントアウトします。  
 
 241行目付近のカーネルの初期化もコメントアウトします。  
-`kernel_matmul_1``kernel_matmul_2``kernel_matmul_3`と`kernel_mul``kernel_rmsnorm``kernel_softmax``kernel_add``kernel_rope`をコメントアウトします。  
+`kernel_matmul_1`、`kernel_matmul_2`、`kernel_matmul_3`と`kernel_mul`、`kernel_rmsnorm`、`kernel_softmax`、`kernel_add`、`kernel_rope`をコメントアウトします。  
 代わりに、`kernel_matmul_pt_288x`の初期化を追加します。  
 ```bash
       OCL_CHECK(err,
@@ -682,7 +682,7 @@ CPUで行う`kernel_mul``kernel_rmsnorm``kernel_softmax``kernel_add``kernel_rope
 ```
 
 278行目付近のバッファの生成の不要なものはコメントアウトします。  
-`buffer_a``buffer_b``buffer_result`以外はコメントアウトします。  
+`buffer_a`、`buffer_b`、`buffer_result`以外はコメントアウトします。  
 
 310行目付近のカーネルに引数を指定しているところは、今記述してあるものは全てコメントアウトして、`kernel_matmul_pt_288x`のものを追加します。  
 ```bash
@@ -692,7 +692,7 @@ CPUで行う`kernel_mul``kernel_rmsnorm``kernel_softmax``kernel_add``kernel_rope
 	OCL_CHECK(err, err = kernel_matmul_pt_288x.setArg(3, swan::kDim));
 ```
 
-359行目付近からのポインタの宣言と初期化も、`ptr_a``ptr_b``ptr_result`以外はコメントアウトします。  
+359行目付近からのポインタの宣言と初期化も、`ptr_a`、`ptr_b`、`ptr_result`以外はコメントアウトします。  
 
 443行目付近に`Decode`の引数があるので、不要なものを削除します。`decode.cpp`で書いた`Decode`に合わせて、`#ifndef USE_CPU_ONLY`から`#endif // USE_CPU_ONLY`までの間の引数は、以下のものだけ残してコメントアウトか削除してください。  
 * q
