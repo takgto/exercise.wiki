@@ -692,7 +692,7 @@ CPUで行う`kernel_mul`、`kernel_rmsnorm`、`kernel_softmax`、`kernel_add`、
 	OCL_CHECK(err, err = kernel_matmul_pt_288x.setArg(3, swan::kDim));
 ```
 
-359行目付近からのポインタの宣言と初期化も、`ptr_a`、`ptr_b`、`ptr_result`以外はコメントアウトします。  
+359行目付近からのポインタの宣言と、375行目付近からの初期化も、`ptr_a`、`ptr_b`、`ptr_result`以外はコメントアウトします。  
 
 443行目付近に`Decode`の引数があるので、不要なものを削除します。`decode.cpp`で書いた`Decode`に合わせて、`#ifndef USE_CPU_ONLY`から`#endif // USE_CPU_ONLY`までの間の引数は、以下のものだけ残してコメントアウトか削除してください。  
 * q
