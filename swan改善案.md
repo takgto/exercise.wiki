@@ -81,7 +81,7 @@ Timeline Traceを確認しましょう。
 ![image](https://github.com/user-attachments/assets/c3f91d62-d8f2-4205-9026-aed9a85a49d2)  
 
 ## 2. 並列化
-Profileを確認すると、matmul (行列・ベクトル乗算)に最も時間がかかっていることがわかります。  
+ProfileのSummaryを確認すると、matmul (行列・ベクトル乗算)に最も時間がかかっていることがわかります。  
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)にあるswanのブロック図を以下に示します。  
 ![ブロック図](https://github.com/user-attachments/assets/96c51366-2590-458f-b011-4af7dd41edec)  
 これを見ると、以下の２か所が並列化できそうです。  
