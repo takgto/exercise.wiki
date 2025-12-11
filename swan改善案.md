@@ -366,6 +366,34 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 #endif // USE_CPU_ONLY
     );
 ```
+
+396行目付近のメモリをアンマップしているところも更新します。以下のような記述があります。  
+```bash
+  // 8. Flush OpenCL Device Memory
+  OCL_CHECK(err, err = q.enqueueUnmapMemObject(buffer_a, ptr_a));
+  OCL_CHECK(err, err = q.enqueueUnmapMemObject(buffer_b, ptr_b));
+  OCL_CHECK(err, err = q.enqueueUnmapMemObject(buffer_result, ptr_result));
+
+ OCL_CHECK(err, err = q.finish());
+```
+ここに、以下の記述を追加します。
+```bash
+  OCL_CHECK(err, err = q1.enqueueUnmapMemObject(buffer_a_1, ptr_a_1));
+  OCL_CHECK(err, err = q1.enqueueUnmapMemObject(buffer_b_1, ptr_b_1));
+  OCL_CHECK(err, err = q1.enqueueUnmapMemObject(buffer_result_1, ptr_result_1));
+
+  OCL_CHECK(err, err = q2.enqueueUnmapMemObject(buffer_a_2, ptr_a_2));
+  OCL_CHECK(err, err = q2.enqueueUnmapMemObject(buffer_b_2, ptr_b_2));
+  OCL_CHECK(err, err = q2.enqueueUnmapMemObject(buffer_result_2, ptr_result_2));
+
+  OCL_CHECK(err, err = q3.enqueueUnmapMemObject(buffer_a_3, ptr_a_3));
+  OCL_CHECK(err, err = q3.enqueueUnmapMemObject(buffer_b_3, ptr_b_3));
+  OCL_CHECK(err, err = q3.enqueueUnmapMemObject(buffer_result_3, ptr_result_3));
+
+  OCL_CHECK(err, err = q1.finish());
+  OCL_CHECK(err, err = q2.finish());
+  OCL_CHECK(err, err = q3.finish());
+```
 `main.cpp`を保存すれば、ソースコードの変更は完了です。  
 
 [MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「7. ホストプログラムをビルドする」と同様に、左上のExplorerのswan/swan.prjをダブルクリックした後、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてホストプログラムをビルドしてください。  
