@@ -124,6 +124,7 @@ sp=kernel_matmul_3.o_vec:HP2
  
 <img width="625" hight="720" src="https://github.com/user-attachments/assets/815e8201-f8f8-4eaf-a8a4-7301fbde2f6d">  
 <img width="625" hight="720" src="https://github.com/user-attachments/assets/24e16c69-3cca-4ce9-809e-71117365fc59">  
+
 `OK`ボタンを押してウィンドウを閉じます。Settingウィンドウの下の方にある`Apply and Close`ボタンを押してオプションを反映させます。  
 
 [swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除してください。  
