@@ -528,6 +528,7 @@ void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
 
 FPGAは`kernel_matmul_pt_288x`で容量がいっぱいになってしまうので、カーネルを`kernel_matmul_pt_288x`だけにします。他の機能はCPUで行います。  
 [swan_kernels]タブで、現在追加されているカーネルをクリックして選択します。Shiftキーで複数選択できます。バツのアイコン[Remove]を押してカーネルを削除します。  
+![image](https://github.com/user-attachments/assets/c4305874-49cf-4584-b639-6bc10fb418a0)  
 丸いアイコンの[Add Hardware Functions]を押して、`kernel_matmul_pt_288x`を追加します。[Hardware Functions]のところに出てきたら、[Compute Unit]の`kernel_matmul_pt_288x`を`1`にします。  
 [swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除します。その後、`swan_system_hw_link.prj`をビルドしてください。  
 
