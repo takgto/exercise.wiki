@@ -121,7 +121,7 @@ sp=kernel_matmul_3.o_vec:HP2
 ```bash
 --config ../connectivity.cfg
 ```
-![image](https://github.com/user-attachments/assets/46bb4b47-31f9-4dd3-ab76-cd2c20f24684)  
+![image](https://github.com/user-attachments/assets/25a3b155-6042-4f2e-b3a6-7169c97e554b)  
 ![image](https://github.com/user-attachments/assets/81dea017-17d0-46da-bff2-a3c14b890c85)  
 `OK`ボタンを押してウィンドウを閉じます。Settingウィンドウの下の方にある`Apply and Close`ボタンを押してオプションを反映させます。  
 
