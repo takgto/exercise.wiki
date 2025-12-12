@@ -440,8 +440,8 @@ https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/
 ### 3.2 kernel_matmul_pt_288x
 新しいmatmulのソースコードを作ります。  
 `kernel_matmul_pt_288x.cpp`というファイルを新規作成します。  
-`kernel_matmul_pt_288x.cpp`というファイルを`swan_kernels/src`に作ると、自動的にProjectにインポートされます。または、Projectとは無関係のディレクトリでソースコードを作成してインポートします。どちらでもいいですが、直接`swan_kernels/src`に作るとVitis上でファイルを削除すると元のファイルも削除されます。
-内容を以下のようにしてください。  
+`kernel_matmul_pt_288x.cpp`というファイルを`swan_kernels/src`に作ると、自動的にProjectにインポートされます。または、Projectとは無関係のディレクトリでソースコードを作成してインポートします。どちらでもいいですが、直接`swan_kernels/src`に作るとVitis上でファイルを削除すると元のファイルも削除されるので気を付けてください。  
+`kernel_matmul_pt_288x.cpp`は内容を以下のようにしてください。  
 ```bash
 #ifndef USE_CPU_ONLY
 
