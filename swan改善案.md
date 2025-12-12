@@ -431,7 +431,11 @@ https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/
 2. (768,288) matrix × (288,) vector  
 ※Swan内部には、(288,768) matrix × (768,) vectorの乗算もありますが、FPGA内部リソースの限界のため、この演算はCPUに実行させます。  
 
-### 3.1 kernel_matmul_pt_288x
+### 3.1 コンパイルオプションの削除
+並列化で追加したハードウェアファンクションの複製を削除します。  
+`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で`V++ Dernel Linker`の`Miscellaneous`をクリックします。右側にある`--config ../connectivity.cfg`をダブルクリックすると記入した時のウインドウが表示されるので、`--config ../connectivity.cfg`を削除して`OK`を押します。`Apply and Close`を押して設定を反映させます。  
+
+### 3.2 kernel_matmul_pt_288x
 新しいmatmulのソースコードを作ります。  
 `kernel_matmul_pt_288x.cpp`というファイルを新規作成し、内容を以下のようにしてください。  
 ```bash
@@ -521,7 +525,7 @@ void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
 [swan_kernels]タブの丸いアイコンの[Add Hardware Functions]を押して、`kernel_matmul_pt_288x`を追加します。[Hardware Functions]のところに出てきたら、[Compute Unit]の`kernel_matmul_pt_288x`だけを`1`にして、他のカーネルは`0`にします。  
 [swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除します。その後、`swan_system_hw_link.prj`をビルドしてください。  
 
-### 3.2 ホストコード変更
+### 3.3 ホストコード変更
 #### ① tensor_fpga
 `tensor_fpga.cpp`を開き、2. で追加した関数`MatmulParaFPGA`の次、232行目付近に、以下のような関数`MatmulPt288x288`と`MatmulPt288x768`を追加します。  
 ```bash
@@ -716,7 +720,7 @@ kernel_matmul_pt_288x,
 
 [MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「7. ホストプログラムをビルドする」や並列化と同様に、左上のExplorerのswan/swan.prjをダブルクリックした後、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてホストプログラムをビルドしてください。  
 
-### 3.3 実行
+### 3.4 実行
 ビルドが完了したら、更新したビットストリームと実行ファイルをMKUBOSに送ります。並列化と同じです。  
 * mkubos_swan/swan/Hardware/swan
 * mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin をbinary_container_1.bin にリネームしたもの
