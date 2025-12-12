@@ -128,7 +128,7 @@ sp=kernel_matmul_3.o_vec:HP2
 `OK`ボタンを押してウィンドウを閉じます。Settingウィンドウの下の方にある`Apply and Close`ボタンを押してオプションを反映させます。  
 
 [swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除してください。  
-[MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「6.ビットストリームをビルドする」でやったように、左上のExplorerのswan_system_hw_link/swan_system_hw_link.prjをクリックしてから[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてビットストリームのビルドを行ってください。  
+[MKUBOS上で言語モデルを動かす](https://github.com/takgto/exercise/wiki/MKUBOS%E4%B8%8A%E3%81%A7%E8%A8%80%E8%AA%9E%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)の「6.ビットストリームをビルドする」でやったように、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をクリックしてから[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてビットストリームのビルドを行ってください。  
 
 ### 2.2 ホストコード変更
 ホストコードでは、Kernelを並列実行するために、QueueおよびBufferを複数用意します。  
