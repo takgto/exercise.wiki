@@ -420,7 +420,7 @@ void Decode(int tok, int pos, const Tensor1d& ctx_input,
 swan.dtboとmodelディレクトリは変更の必要はありません。  
 ハードウェアを生成後、swan on FPGAを実行し、速度を比較してみてください。  
 
-## 3. 効率化
+## 3. matmul分割
 さらなる効率化のために、以下のようなPartitioningという考え方を使って、行列ｘベクトル乗算内部の並列化を行い、高速化を目指します。  
 https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/matmult/notebook/matmul_part2.ipynb  
 
@@ -438,7 +438,9 @@ https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/
 
 ### 3.2 kernel_matmul_pt_288x
 新しいmatmulのソースコードを作ります。  
-`kernel_matmul_pt_288x.cpp`というファイルを新規作成し、内容を以下のようにしてください。  
+`kernel_matmul_pt_288x.cpp`というファイルを新規作成します。  
+`kernel_matmul_pt_288x.cpp`というファイルを`swan_kernels/src`に作ると、自動的にProjectにインポートされます。または、Projectとは無関係のディレクトリでソースコードを作成してインポートします。どちらでもいいですが、直接`swan_kernels/src`に作るとVitis上でファイルを削除すると元のファイルも削除されます。
+内容を以下のようにしてください。  
 ```bash
 #ifndef USE_CPU_ONLY
 
@@ -522,8 +524,9 @@ void kernel_matmul_pt_288x(float* i_vec, float* i_mat, float* o_vec, int row) {
 ```
 
 `kernel_matmul_pt_288x.cpp`を保存します。  
-`kernel_matmul_pt_288x.cpp`を`swan_kernels/src`にインポートします。  
-[swan_kernels]タブの丸いアイコンの[Add Hardware Functions]を押して、`kernel_matmul_pt_288x`を追加します。[Hardware Functions]のところに出てきたら、[Compute Unit]の`kernel_matmul_pt_288x`だけを`1`にして、他のカーネルは`0`にします。  
+
+[swan_kernels]タブで、現在追加されているカーネルを削除します。カーネルをクリックして選択します。Shiftキーで複数選択できます。バツのアイコン[Remove]を押します。  
+丸いアイコンの[Add Hardware Functions]を押して、`kernel_matmul_pt_288x`を追加します。[Hardware Functions]のところに出てきたら、[Compute Unit]の`kernel_matmul_pt_288x`を`1`にします。  
 [swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除します。その後、`swan_system_hw_link.prj`をビルドしてください。  
 
 ### 3.3 ホストコード変更
