@@ -30,7 +30,7 @@ cd mkubos_swan
 ```
 等。  
 
-渡したファイルはGUIまたは`cp`コマンドを使って`mkubos_swan`ディレクトリに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
+ダウンロードしたファイルはGUIまたは`cp`コマンドを使って`mkubos_swan`ディレクトリに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
