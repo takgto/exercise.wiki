@@ -435,7 +435,7 @@ https://github.com/Xilinx/xup_high_level_synthesis_design_flow/blob/main/source/
 
 ### 3.1 コンパイルオプションの削除
 並列化で追加したハードウェアファンクションの複製を削除します。  
-`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で`V++ Dernel Linker`の`Miscellaneous`をクリックします。右側にある`--config ../connectivity.cfg`をダブルクリックすると記入した時のウインドウが表示されるので、`--config ../connectivity.cfg`を削除して`OK`を押します。`Apply and Close`を押して設定を反映させます。  
+`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で`V++ Dernel Linker`の`Miscellaneous`をクリックします。右側にある`--config ../connectivity.cfg`を選択して先程の`Add...`ボタンの隣に赤いバツの`Delete`ボタンがあります。これを押して設定を削除します。`Apply and Close`を押して設定を反映させます。  
 
 ### 3.2 kernel_matmul_pt_288x
 新しいmatmulのソースコードを作ります。  
