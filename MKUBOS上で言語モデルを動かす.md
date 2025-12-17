@@ -306,3 +306,8 @@ sudo fpgautil -b binary_container_1.bin -o swan.dtbo
 ./swan
 ```
 ![image](https://github.com/user-attachments/assets/a8de3c9b-4300-454f-b15f-63de4925c28f)  
+
+
+実行すると、動作が遅いことが分かると思います。速度の改善を目指してみてください。  
+次のページに解析方法や改善案を載せているので、見てみてください。  
+[次のページ（swan改善案）](https://github.com/takgto/exercise/wiki/swan%E6%94%B9%E5%96%84%E6%A1%88)  
