@@ -7,7 +7,49 @@ swanは、上記サイトの著者が作成した言語モデル（LLM）です�
 KV260上で動作させることができますが、KV260はリソースが少なく、改善が難しいです。そこで、リソースのより大きいMKUBOSに実装したいのですが、KV260とMKUBOSは乗っているFPGAや基板の配置が異なります。ここではMKUBOSにswanを実装する方法を示します。  
 FPGAに実装して実行すると、PCで行った場合と比べてかなり遅いです。実行すると最後に動作速度が表示されるので、できるだけ早くなるように改善してみてください。  
 
-## 0. ファイルを準備する
+## 1. Vitis 2022.2をマウントする
+MKUBOS swanのプラットフォームはバージョンが2022.2のVitisとVivadoで作られています。PCに入れているのは2022.1なので、このままではビルドできません。  
+MKUBOSと一緒に渡したUSBにVitisとVivadoの2022.2が入っているので、これをマウントして動かします。マウントすると2022.1は起動できなくなります。  
+### 1.1 WSLにUSBを認識させる
+Windows PowerShellを管理者権限で起動します。検索窓にPowerShellと入れると出てくるので、右クリックメニューから[管理者として実行]を選びます。  
+「このアプリがデバイスに変更を加えることを許可しますか？」と聞かれるので、[はい]をクリックしてください。  
+コマンドプロンプトが表示されたら、以下のコマンドを入力します。  
+
+![PowerShell](https://github.com/user-attachments/assets/832ebcc6-7d6a-4daf-b3f8-4c8ecde1bb02)
+```bash
+wsl --mount \\.\PHYSICALDRIVE1 --bare
+```
+
+### 1.2 WSLのtoolsディレクトリにUSBをマウントする
+ここからは、WSLに入力します。  
+まず、以下のコマンドでtoolsディレクトリにUSBをマウントします。これにより、toolsディレクトリを見ると元のtoolsの中身の代わりにUSBの中身が見えるようになります。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
+sudo mount /dev/sde1 /tools 
+```
+
+次に、以下のコマンドでスワップを有効にします。Vivadoの安定動作に必要です。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
+sudo swapon /tools/swapfile
+```
+
+これで、USBのマウントが完了しました。  
+
+### 1.3 Vivado、Vitisの設定ファイルを読み込む
+VivadoとVitisの設定ファイルを読み込みます。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
+source /tools/Xilinx/Vivado/2022.2/settings64.sh
+source /tools/Xilinx/Vitis/2022.2/settings64.sh
+```
+
+`vitis &`のコマンドで立ち上がるVitisがバージョン2022.2になりました。Vitis起動時の表示を確認してください。  
+
+## 2. ファイルを準備する
 TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBOSの基板をお渡しします。  
 MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが入っているので、電源を入れるとそのカードからブートします。  
 
@@ -54,7 +96,7 @@ sudo chmod u+x sdk.sh
 ```
 途中で「続けますか？」と聞いてくるので`y`と答えてください。  
 
-## 1. swanのクローン
+## 3. swanのクローン
 以下のコマンドでswanをクローンします。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
@@ -84,7 +126,7 @@ wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin 
 `wget`コマンドが正常に動かなかった時は、以下のドライブに`model.zip`があるのでダウンロードして使ってください。  
 [MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
 
-## 2. swan（LLM）をPCで試す。
+## 4. swan（LLM）をPCで試す。
 まずは、自分のPC上でswanが動作するか確認します。  
 WSLのコマンドラインに、以下のコマンドを１行ずつ入力して、`make`ファイルを作成後、swanを実行してみてください。  
 
@@ -102,7 +144,7 @@ swanのソースコードの内容についてはここでは触れません。
 [言語モデルを高位合成でFPGAに実装してみた](https://zenn.dev/turing_motors/articles/82505880d27d65)  
 最初にも示したこのサイトに詳細が書かれているので読んでみてください。  
 
-## 3. Vitis起動
+## 5. Vitis起動
 `vitis &`でVitisを起動します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
@@ -125,7 +167,7 @@ MenuのSettings--> X11のtab--> X11 remote accessをfullにする。
 
 また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
 
-## 4. カスタムプラットフォームを作る
+## 6. カスタムプラットフォームを作る
 カスタムプラットフォームを作ります。
 Vitisを起動できていなければ、以下のコマンドを使ってVitisを起動してください。  
 この時、Vitisは2022.2を使ってください。起動時、またはHelpのAbout Vitis IDEで確認できます。  
@@ -163,7 +205,7 @@ vitis &
 下の方にある[Console]に「Build Finished」と表示されたら成功です。  
 このVitisは閉じても大丈夫です。  
 
-## 5. swanアプリケーションプロジェクトを作る
+## 7. swanアプリケーションプロジェクトを作る
 いよいよFPGAのプロジェクトを作成します。  
 コンソールを開きます。  
 `mkubos_swan`ディレクトリにアプリケーションプロジェクト用のディレクトリを作ります。同じ名前ですが、`mkubos_swan`がいいのではないかと思います。他の名前でもいいです。  
@@ -193,7 +235,7 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 `Sysroot Path`の[Brouse...]ボタンを押して、配布したディレクトリにある`mkubos_custom_pkg/sysroots/cortexa72-cortexa53-xilinx-linux`を選択してください。`Root FS`、`Kernel Image`は空欄で大丈夫です。入力できたら`Next`を押します。  
 `Empty Application`を選択して`Finish`を押します。  
 
-## 6. ビットストリームをビルドする
+## 8. ビットストリームをビルドする
 左上の[Explorer]から[swan_kernels/src]を右クリックし、[Import Sources]を選択します。すると選択ウィンドウが開くので、[Browse…]で`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、`kernel_*.cpp`と名前の付くファイルのチェックボックスを選択して、[Finish]をクリックします。  
 ![image](https://github.com/user-attachments/assets/c7df0553-8409-413d-be22-bce3f99cf8ae)  
 すると[swan_kernels/src]にファイルを追加されます。左上の[Explorer]から[swan_kernels/swan_kernels.prj]をダブルクリックして表示される[swan_kernels]タブの丸いアイコンの[Add Hardware Functions]を押します。  
@@ -205,13 +247,13 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
 もし、「Build Finished」と表示されず、左上の[Explorer]の[swan_system_hw_link]ディレクトリに×が出ている時は、[swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除してください。その後、再度[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてみてください。  
 
-## 7. ホストプログラムをビルドする
+## 9. ホストプログラムをビルドする
 左上の[Explorer]で、[swan/src]を右クリックし、[Import Sources]を選択します。[Brouse...]をクリックして`~/mkubos_swan/swan/src`ディレクトリを選択し[Open]をクリックします。ソースファイルが表示されるので、今度は`kernel_*`以外のファイルのチェックボックスを選択して、[Finish]をクリックします。  
 ![image](https://github.com/user-attachments/assets/7a8ca52c-71c8-4d78-b25b-bd82832f4ccb)  
 左上の[Explorer]の[swan/swan.prj]をダブルクリックした後、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてホストプログラムをビルドします。  
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan/Hardware]以下に実行ファイル`swan`が生成されます。  
 
-## 8. MKUBOSに各種ファイルを転送する
+## 10. MKUBOSに各種ファイルを転送する
 MKUBOSとPCを接続します。シリアルとイーサネットのポートがあるので授業用のPCと接続してください。  
 以下の写真を参考にしてください。  
 ![Image](https://github.com/user-attachments/assets/f53744d9-0520-461c-9dc7-0850116e2cd4)  
