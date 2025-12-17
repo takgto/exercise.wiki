@@ -49,6 +49,14 @@ source /tools/Xilinx/Vitis/2022.2/settings64.sh
 
 `vitis &`のコマンドで立ち上がるVitisがバージョン2022.2になりました。Vitis起動時の表示を確認してください。  
 
+PCの電源を落とすと、マウントが解除になります。また、マウントを解除したい時は以下のコマンドを入力してください。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
+sudo umount /tools
+```
+マウントを解除してVitis 2022.1を起動したい場合は、2022.1ディレクトリの`settings64.sh`を読み込む必要があります。WSL起動時に自動で読み込んでいるので、WSLを再起動すれば2022.1が起動します。  
+
 ## 2. ファイルを準備する
 TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBOSの基板をお渡しします。  
 MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが入っているので、電源を入れるとそのカードからブートします。  
