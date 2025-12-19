@@ -71,7 +71,7 @@ source /tools/Xilinx/Vitis/2022.2/settings64.sh
 
 `vitis &`のコマンドで立ち上がるVitisがバージョン2022.2になりました。Vitis起動時の表示を確認してください。  
 
-PCの電源を落とすと、マウントが解除になります。また、マウントを解除したい時は以下のコマンドを入力してください。  
+PCの電源を落とすと、マウントが解除になります。もし電源を落とさずにマウントを解除したい時は以下のコマンドを入力してください。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
