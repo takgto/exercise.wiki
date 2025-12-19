@@ -17,17 +17,39 @@ Windows PowerShellを管理者権限で起動します。検索窓にPowerShell�
 
 ![PowerShell](https://github.com/user-attachments/assets/832ebcc6-7d6a-4daf-b3f8-4c8ecde1bb02)
 ```bash
+Get-Disk
+```
+すると、以下のような表示が出てきます。  
+
+![getdisk](https://github.com/user-attachments/assets/3b85f0f4-a8c6-41ef-9903-59debcfc35a7)
+Total Sizeが1TB近いメモリのNumberを確認してください。画像では`1`です。  
+確認出来たら、以下のコマンドを入力します。  
+
+![PowerShell](https://github.com/user-attachments/assets/832ebcc6-7d6a-4daf-b3f8-4c8ecde1bb02)
+```bash
 wsl --mount \\.\PHYSICALDRIVE1 --bare
 ```
+もし、確認したNumberが'1'以外の場合は上記のコマンドの`1`のところを該当の番号にしてください。  
 
 ### 1.2 WSLのtoolsディレクトリにUSBをマウントする
 ここからは、WSLに入力します。  
-まず、以下のコマンドでtoolsディレクトリにUSBをマウントします。これにより、toolsディレクトリを見ると元のtoolsの中身の代わりにUSBの中身が見えるようになります。  
+まず、以下のコマンドを入力します。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
+lsblk
+```
+すると、以下のような表示になります。  
+![lsblk](https://github.com/user-attachments/assets/ad4522db-1e5f-45f3-99fa-94837258da81)
+SIZEが1TB近いメモリのNAMEを確認します。この場合は`sde1`となっています。  
+
+以下のコマンドでtoolsディレクトリにUSBをマウントします。これにより、toolsディレクトリを見ると元のtoolsの中身の代わりにUSBの中身が見えるようになります。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 sudo mount /dev/sde1 /tools 
 ```
+確認したNAMEが`sde1`以外だった場合は、`sde1`のところを確認したNAMEに差し替えてください。  
 
 次に、以下のコマンドでスワップを有効にします。Vivadoの安定動作に必要です。  
 
