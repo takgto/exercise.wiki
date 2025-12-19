@@ -40,7 +40,7 @@ wsl --mount \\.\PHYSICALDRIVE1 --bare
 lsblk
 ```
 すると、以下のような表示になります。  
-![lsblk](https://github.com/user-attachments/assets/ad4522db-1e5f-45f3-99fa-94837258da81)
+![lsblk](https://github.com/user-attachments/assets/ad4522db-1e5f-45f3-99fa-94837258da81)  
 SIZEが1TB近いメモリのNAMEを確認します。この場合は`sde1`となっています。  
 
 以下のコマンドでtoolsディレクトリにUSBをマウントします。これにより、toolsディレクトリを見ると元のtoolsの中身の代わりにUSBの中身が見えるようになります。  
