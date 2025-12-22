@@ -80,6 +80,7 @@ Summaryを確認しましょう。
 Timeline Traceを確認しましょう。
 ![image](https://github.com/user-attachments/assets/4c73e165-cd77-4b9e-bdbc-81cb6109167a)  
 
+
 ![image](https://github.com/user-attachments/assets/a995a993-0b78-485c-8bff-ee8d068aacb4)  
 上の図の赤枠のアイコンで見たい波形を見ることができます。  
 例えば、虫眼鏡に＋のアイコンを何回かクリックすると以下のように波形が拡大表示されます。拡大されるときの中心はマーカー（上の図の赤い矢印）です。マーカーはドラッグして動かせます。  
