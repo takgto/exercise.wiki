@@ -63,10 +63,12 @@ sudo swapon /tools/swapfile
 
 これで、USBのマウントが完了しました。  
 
+USBから必要なディレクトリをコピーします。  
+
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 
 ```bash
-cp -r /mnt/c/Users/x-nics-kuroda/Downloads/mkubos_swan ~
+cp -r /tools/mkubos_swan ~
 ```
 
 ### 1.3 Vivado、Vitisの設定ファイルを読み込む
