@@ -9,14 +9,6 @@ FPGAに実装して実行すると、PCで行った場合と比べてかなり�
 
 TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBOSの基板とUSBをお渡しします。  
 USBに必要なファイルとVitis 2022.2が入っています。  
-WindowsでUSBの中を見て、`mkubos_swan`というディレクトリをPCのWSL2のダウンロードディレクトリにコピーします。  
-次に、WSL2のターミナルを開いて、以下のコマンドでダウンロードディレクトリからUbuntuのhomeにディレクトリをコピーします。
-
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
-
-```bash
-cp -r /mnt/c/Users/x-nics-kuroda/Downloads/mkubos_swan ~
-```
 
 ## 1. Vitis 2022.2をマウントする
 MKUBOS swanのプラットフォームはバージョンが2022.2のVitisとVivadoで作られています。PCに入れているのは2022.1なので、このままではビルドできません。  
@@ -70,6 +62,12 @@ sudo swapon /tools/swapfile
 ```
 
 これで、USBのマウントが完了しました。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+
+```bash
+cp -r /mnt/c/Users/x-nics-kuroda/Downloads/mkubos_swan ~
+```
 
 ### 1.3 Vivado、Vitisの設定ファイルを読み込む
 VivadoとVitisの設定ファイルを読み込みます。  
