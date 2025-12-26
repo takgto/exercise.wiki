@@ -178,7 +178,7 @@ vitis &
 ## 6. カスタムプラットフォームを作る
 カスタムプラットフォームを作ります。
 ワークスペース ディレクトリとして[Browse...]ボタンをクリックして`mkubos_custom_pkg`ディレクトリを選択します。  
-[Lounch]ボタンをクリックします。  
+[Launch]ボタンをクリックします。  
 
 新しいプラットフォーム プロジェクトを作成します。  
 [Create platform project]または[File] → [New] → [Platform Project] をクリックし、プラットフォーム プロジェクトを作成します。  
@@ -244,7 +244,7 @@ Vitisが起動したら、まず`Add Custom Platform`を選択します。
 `kernel_*`と名の付く関数を選択して、[OK]をクリックします。  
 ![image](https://github.com/user-attachments/assets/a06f2265-320e-45f7-b430-82c625180789)  
 ![image](https://github.com/user-attachments/assets/a69fec0b-3b45-4c83-8c73-ec3db6b848b7)  
-カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてビットストリームのビルドを開始します。これには数分掛かります。  
+カーネル関数を指定出来たら、左上の[Explorer]の[swan_system_hw_link/swan_system_hw_link.prj]をダブルクリックします。[swan_system_hw_link]タブが開くので、右上の[Active build configuration]を[Hardware]に変更して、[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてビットストリームのビルドを開始します。これには数十分掛かります。  
 ビルドが完了すると、[Console]に「Build Finished」と表示されて、[swan_system_hw_link/Hardware]以下に`binary_container_1.xclbin`が生成されています。これがビットストリームです。  
 もし、「Build Finished」と表示されず、左上の[Explorer]の[swan_system_hw_link]ディレクトリに×が出ている時は、[swan_system_hw_link]ディレクトリを右クリックして、[Clean Project]を選択して、途中ファイルを削除してください。その後、再度[Build] ボタン（金槌アイコン）![image](https://github.com/user-attachments/assets/80c197dd-46c2-4a59-9e2e-2b986ab15142)をクリックしてみてください。  
 
