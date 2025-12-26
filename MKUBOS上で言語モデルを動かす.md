@@ -182,30 +182,8 @@ swanのソースコードの内容についてはここでは触れません。
 vitis &
 ```
 
-Vitisが開かない時はMobaXtermでVitisのGUIを開く設定ができていない可能性があります。以下の作業を行ってください。  
-
-Mobaxtermで`start local terminal`ボタンをクリック  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/22813874-2a0a-4dfc-afe0-5cdddb732790)
-表示されるDISPLAY環境変数を以下のように設定する。  
-```bash
-export DISPLAY=192.168.2.228:0.0 
-```
-  
-MobaXtermの設定を変更する  
-MenuのSettings--> X11のtab--> X11 remote accessをfullにする。  
-![image](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e2bb3f6e-4c44-400a-a24b-a7cd22b85741)
-
-また、MobaXtermを閉じてしまうとVitisのGUIが開かない場合があります。MobaXtermを開いたままコマンドを打ってVitisを使ってください。  
-
 ## 6. カスタムプラットフォームを作る
 カスタムプラットフォームを作ります。
-Vitisを起動できていなければ、以下のコマンドを使ってVitisを起動してください。  
-この時、Vitisは2022.2を使ってください。起動時、またはHelpのAbout Vitis IDEで確認できます。  
-
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
-```bash
-vitis &
-```
 ワークスペース ディレクトリとして[Browse...]ボタンをクリックして`mkubos_custom_pkg`ディレクトリを選択します。  
 [Lounch]ボタンをクリックします。  
 
