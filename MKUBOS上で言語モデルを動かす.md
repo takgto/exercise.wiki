@@ -7,6 +7,10 @@ swanは、上記サイトの著者が作成した言語モデル（LLM）です�
 KV260上で動作させることができますが、KV260はリソースが少なく、改善が難しいです。そこで、リソースのより大きいMKUBOSに実装したいのですが、KV260とMKUBOSは乗っているFPGAや基板の配置が異なります。ここではMKUBOSにswanを実装する方法を示します。  
 FPGAに実装して実行すると、PCで行った場合と比べてかなり遅いです。実行すると最後に動作速度が表示されるので、できるだけ早くなるように改善してみてください。  
 
+TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBOSの基板とUSBをお渡しします。  
+USBに必要なファイルとVitis 2022.2が入っています。  
+WindowsでUSBの中を見て、`mkubos_swan`というディレクトリをPCのWSL2のhome`\\wsl.localhost\Ubuntu-22.04\home\x-nics-kuroda`にコピーします。  
+
 ## 1. Vitis 2022.2をマウントする
 MKUBOS swanのプラットフォームはバージョンが2022.2のVitisとVivadoで作られています。PCに入れているのは2022.1なので、このままではビルドできません。  
 MKUBOSと一緒に渡したUSBにVitisとVivadoの2022.2が入っているので、これをマウントして動かします。マウントすると2022.1は起動できなくなります。  
@@ -80,29 +84,13 @@ sudo umount /tools
 マウントを解除した後Vitis 2022.1を起動したい場合は、2022.1ディレクトリの`settings64.sh`を読み込む必要があります。WSL起動時に自動で読み込んでいるので、WSLを再起動すれば2022.1が起動します。  
 
 ## 2. ファイルを準備する
-TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBOSの基板をお渡しします。  
-MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが入っているので、電源を入れるとそのカードからブートします。  
+作業はUbuntu(WSL2)で行います。Dockerの起動は不要です。
 
-以下のグーグルドライブに必要なファイルが置いてあります。ダウンロードして使ってください。  
-[MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
+`mkubos_swan`ディレクトリには以下の２つのファイルが入っています。
 * カスタムプラットフォーム用パッケージ`mkubos-swan-pkg.tar.gz`
 * デバイスツリー`swan.dtbo`
 
-また、後で他の必要なファイルをダウンロードするのですが、もしダウンロードできなかった時のためのファイルも置いてあります。これはまだダウンロード不要です。  
-* swan（LLM）`swan.zip`
-* swan用パラメータの入ったディレクトリ`model.zip`
-
-
-作業はUbuntu(WSL2)で行います。Dockerの起動は不要です。ホームにswan用のディレクトリを作って始めるといいかもしれません。  
-
-![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
-```bash
-mkdir mkubos_swan
-cd mkubos_swan
-```
-等。  
-
-ダウンロードしたファイルはGUIまたは`cp`コマンドを使って`mkubos_swan`ディレクトリに移動させます。`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
+`.tar.gz`ファイルは以下のように`tar`コマンドで解凍します。  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -135,8 +123,7 @@ cd ~/mkubos_swan
 git clone https://github.com/turingmotors/swan.git
 ```
 
-swanがクローンできなかった時は、先程のドライブに`swan.zip`があるのでダウンロードして使ってください。  
-[MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
+swanがクローンできなかった時は、USBに`swan`ディレクトリがあるのでコピーして使ってください。  
 
 `swan`ディレクトリに移動します。  
 
@@ -153,8 +140,7 @@ wget https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin -O m
 wget https://raw.githubusercontent.com/leloykun/llama2.cpp/master/tokenizer.bin -O model/tokenizer.bin
 ```
 
-`wget`コマンドが正常に動かなかった時は、以下のドライブに`model.zip`があるのでダウンロードして使ってください。  
-[MKUBOS_swan](https://drive.google.com/drive/folders/1OPNL9sytIqirgpBulz1wJrSdZ-ruGaMc)  
+`wget`コマンドが正常に動かなかった時は、USBに`model`ディレクトリがあるのでダウンロードして使ってください。  
 
 ## 4. swan（LLM）をPCで試す。
 まずは、自分のPC上でswanが動作するか確認します。  
@@ -266,13 +252,14 @@ MKUBOSとPCを接続します。シリアルとイーサネットのポートが
 以下の写真を参考にしてください。  
 ![Image](https://github.com/user-attachments/assets/f53744d9-0520-461c-9dc7-0850116e2cd4)  
 
+MKUBOSの基板には、既にSDカードイメージが書き込まれているSDカードが入っているので、電源を入れるとそのカードからブートします。  
+電源のスイッチを入れると基板のLEDが点灯してFPGAのファンが回ります。  
+
 scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
 * `~/mkubos_swan/mkubos_swan/swan/Hardware/swan`
 * `~/mkubos_swan/mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin`を`binary_container_1.bin`にリネームしたもの
 * `~/mkubos_swan/swan.dtbo` (ドライブにあるファイル)
 * `~/mkubos_swan/swan/model`ディレクトリ
-
-MKUBOSをシリアルとイーサネットで接続します。電源のスイッチを入れると基板のLEDが点灯してFPGAのファンが回ります。  
 
 MobaXtermを起動して、まずシリアルでログインします。  
 ログインID：petalinux
