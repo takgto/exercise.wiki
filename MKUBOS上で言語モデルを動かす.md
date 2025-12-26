@@ -258,7 +258,7 @@ MKUBOSの基板には、既にSDカードイメージが書き込まれている
 scpコマンドを用いて、MKUBOSに以下のファイルを転送します。  
 * `~/mkubos_swan/mkubos_swan/swan/Hardware/swan`
 * `~/mkubos_swan/mkubos_swan/swan_system_hw_link/Hardware/binary_container_1.xclbin`を`binary_container_1.bin`にリネームしたもの
-* `~/mkubos_swan/swan.dtbo` (ドライブにあるファイル)
+* `~/mkubos_swan/swan.dtbo` (USBにあったファイル)
 * `~/mkubos_swan/swan/model`ディレクトリ
 
 MobaXtermを起動して、まずシリアルでログインします。  
