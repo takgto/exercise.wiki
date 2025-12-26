@@ -9,7 +9,8 @@ FPGAに実装して実行すると、PCで行った場合と比べてかなり�
 
 TAに「MKUBOS上でswanを動かしたい」と伝えてもらえたら、MKUBOSの基板とUSBをお渡しします。  
 USBに必要なファイルとVitis 2022.2が入っています。  
-WindowsでUSBの中を見て、`mkubos_swan`というディレクトリをPCのWSL2のhome`\\wsl.localhost\Ubuntu-22.04\home\x-nics-kuroda`にコピーします。  
+WindowsでUSBの中を見て、`mkubos_swan`というディレクトリをPCのWSL2のダウンロードディレクトリにコピーします。  
+
 
 ## 1. Vitis 2022.2をマウントする
 MKUBOS swanのプラットフォームはバージョンが2022.2のVitisとVivadoで作られています。PCに入れているのは2022.1なので、このままではビルドできません。  
