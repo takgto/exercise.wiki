@@ -58,6 +58,10 @@ opencl_trace=true
 stall_trace=all
 ```
 
+```bash
+scp xrt.ini petalinux@192.168.1.101:~
+```
+
 swanを実行すると、Profile機能をONにしてswanが実行されます。  
 Profile機能がONになっていると、実行時間が長くなる傾向があります。  
 `xrt.run_summary`と`summary.csv`と`opencl_trace.csv`というファイルがMKUBOSのswanの実行場所にできます。  
