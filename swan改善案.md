@@ -58,6 +58,7 @@ opencl_trace=true
 stall_trace=all
 ```
 
+VSCodeでMKUBOSに接続できないので、自分のPCで作ってから以下のコマンドでMKUBOSに送ってください。  
 ```bash
 scp xrt.ini petalinux@192.168.1.101:~
 ```
