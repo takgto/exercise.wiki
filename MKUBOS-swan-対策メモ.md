@@ -24,7 +24,8 @@ rm libidn11_1.33-2.2ubuntu2_amd64.deb
 
 # Vitis うまく動かない
 ## カスタムプラットフォームを作れない
-XSAファイルを指定しても下のOperation systemとProcesser選ぶところがグレーアウトしている時
+XSAファイルを指定しても下のOperation systemとProcesser選ぶところがグレーアウトしている時  
+
 xsctない説  
 → Ubuntuコンソールに`xsct`って打つとError出る  
 
