@@ -42,11 +42,12 @@ export XIL_CSE_SKIP_RLWRAP=1
 ```
 `xsct`をコンソールに打ってもセグメンテーション違反は出るが、`vitis &`で起動してビルドは成功する。  
 
-- Unable to load Tcl app ~みたいなエラーが出てkernelビルドできない  
+## kernelビルドできない  
+Unable to load Tcl app ~みたいなエラーが出る  
 →tclstoreディレクトリ（キャッシュ）をクリアする
 linuxの`$home/.Xilinx/Vivado/2022.2/XilinxTclStore`ディレクトリを削除する
 
-- unzipコマンドが見つからなくてkenelビルドできない  
+unzipコマンドが見つからない  
 bash```
 sudo apt update
 sudo apt install unzip
