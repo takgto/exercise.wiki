@@ -6,12 +6,14 @@
 sudo apt update
 ```
 
+
 そもそもcmakeがない  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
 sudo apt install -y build-essential cmake gfortran git libtinfo5 libncurses5
 ```
+
 
 libidn.so.11 見つからない（Ubuntu 22.04 / 24.04 以降の場合）  
 
