@@ -44,11 +44,11 @@ export XIL_CSE_SKIP_RLWRAP=1
 
 ## kernelビルドできない  
 Unable to load Tcl app ~みたいなエラーが出る  
-→tclstoreディレクトリ（キャッシュ）をクリアする
+→tclstoreディレクトリ（キャッシュ）をクリアする  
 linuxの`$home/.Xilinx/Vivado/2022.2/XilinxTclStore`ディレクトリを削除する
 
 unzipコマンドが見つからない  
-bash```
+```bash
 sudo apt update
 sudo apt install unzip
 ```
