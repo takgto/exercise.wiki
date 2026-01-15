@@ -25,8 +25,8 @@ rm libidn11_1.33-2.2ubuntu2_amd64.deb
 # Vitis うまく動かない
 ## カスタムプラットフォームを作れない
 XSAファイルを指定しても下のOperation systemとProcesser選ぶところがグレーアウトしている時
-- xsctない説
-→ Ubuntuコンソールにxsctって打つとError出る
+- xsctない説  
+→ Ubuntuコンソールに`xsct`って打つとError出る  
 
 ![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
 ```bash
@@ -34,7 +34,23 @@ sudo apt update
 sudo apt install -y x11-utils
 ```
 
-インストール後に
+インストール後に再度`xsct`を打つとセグメンテーション違反が出るなら、以下のコマンドビルド時に`rlwrap`をスキップする。  
+
+![ubuntu小](https://github.com/takgto/utokyo-chipathon2023/assets/133295016/e46621cd-4900-4c6f-81c5-94a0b597d089)
+```bash
+export XIL_CSE_SKIP_RLWRAP=1
+```
+`xsct`をコンソールに打ってもセグメンテーション違反は出るが、`vitis &`で起動してビルドは成功する。  
+
+- Unable to load Tcl app ~みたいなエラーが出てkernelビルドできない  
+→tclstoreディレクトリ（キャッシュ）をクリアする
+linuxの`$home/.Xilinx/Vivado/2022.2/XilinxTclStore`ディレクトリを削除する
+
+- unzipコマンドが見つからなくてkenelビルドできない  
+bash```
+sudo apt update
+sudo apt install unzip
+```
 
 # XRTコマンド
 適当な場所に移動してXRTをダウンロードします。コマンドは以下です。  
