@@ -129,7 +129,7 @@ sp=kernel_matmul_3.i_mat:HP2
 sp=kernel_matmul_3.o_vec:HP2
 ```
 
-`connectivity.cfg`ファイルは`mkubos_swan/swan_system_hw_link`ディレクトリに置きます。`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で`V++ Dernel Linker`の`Miscellaneous`をクリックします。右側にある`Other flags`の横の緑の＋のボタン（`Add`ボタンです。下の画像を参照してください）を押すと、ウィンドウが出てくるので、空欄に以下のように記入してコンパイルオプションに追加してください。  
+`connectivity.cfg`ファイルは`mkubos_swan/swan_system_hw_link`ディレクトリに置きます。`swan_system_hw_link`を右クリックし、`C/C++ Build Setting`を開き、`Setting`で`V++ Kernel Linker`の`Miscellaneous`をクリックします。右側にある`Other flags`の横の緑の＋のボタン（`Add`ボタンです。下の画像を参照してください）を押すと、ウィンドウが出てくるので、空欄に以下のように記入してコンパイルオプションに追加してください。  
 ```bash
 --config ../connectivity.cfg
 ```
